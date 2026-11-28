@@ -888,8 +888,6 @@ requestAnimationFrame(loop);
 function start() {
 const ph = document.querySelector(".phone"); if (!ph) return setTimeout(start, 200);
 flakes(ph);
-ph.querySelectorAll(".ring .title, .talk .title.said").forEach(el => titleSnow(el));
-ph.querySelectorAll(".pick h2").forEach(el => titleSnow(el, true));
 postcardSnow(ph);
 }
 start();
