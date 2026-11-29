@@ -165,7 +165,7 @@ async def myid(m: Message):
 @dp.message(Command("list"))
 async def lst(m: Message):
     if is_admin(m):
-        await m.answer("Postcards (newest first):\n" + "\n".join(load()) + "\n\nDelete: /del name\n📊 Статистика — /stats\n🎁 Призы и контакты — /prizes\nМеню управления — /start")
+        await m.answer("Postcards (newest first):\n" + "\n".join(load()) + "\n\nDelete: /del name\n📊 Статистика - /stats\n🎁 Призы и контакты - /prizes\nМеню управления - /start")
 
 
 @dp.message(Command("del"))
