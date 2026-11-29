@@ -16,9 +16,9 @@ from aiogram.types import (
 
 COPY = {
     "consent": {
-        "ru": "🎁 Получи свою открытку\n\nНажми кнопку ниже и подтверди передачу номера телефона.\nBAREV, JANIK сохранит твой номер, Telegram ID и ник, если он есть, для выдачи приза.\n\nНа один номер — один QR-код и одна открытка.",
-        "en": "🎁 Claim your postcard\n\nTap below to share your phone number.\nBAREV, JANIK will store your phone number, Telegram ID and username, if available, to fulfil your prize claim.\n\nOne phone number — one QR code and one postcard.",
-        "hy": "🎁 Ստացիր քո բացիկը\n\nՍեղմիր ներքևի կոճակը և հաստատիր հեռախոսահամարի փոխանցումը։\nBAREV, JANIK-ը կպահպանի քո հեռախոսահամարը, Telegram ID-ն և օգտանունը՝ մրցանակը տրամադրելու համար։\n\nՄեկ հեռախոսահամար — մեկ QR կոդ և մեկ բացիկ։",
+        "ru": "🎁 Получи свою открытку\n\nНажми кнопку ниже и подтверди передачу номера телефона.\nBAREV, JANIK сохранит твой номер, Telegram ID и ник, если он есть, для выдачи приза.\n\nНа один номер - один QR-код и одна открытка.",
+        "en": "🎁 Claim your postcard\n\nTap below to share your phone number.\nBAREV, JANIK will store your phone number, Telegram ID and username, if available, to fulfil your prize claim.\n\nOne phone number - one QR code and one postcard.",
+        "hy": "🎁 Ստացիր քո բացիկը\n\nՍեղմիր ներքևի կոճակը և հաստատիր հեռախոսահամարի փոխանցումը։\nBAREV, JANIK-ը կպահպանի քո հեռախոսահամարը, Telegram ID-ն և օգտանունը՝ մրցանակը տրամադրելու համար։\n\nՄեկ հեռախոսահամար - մեկ QR կոդ և մեկ բացիկ։",
     },
     "marketing_yes": {"ru": "📣 Ты выбрал(а) новости, акции и подарки в Telegram. Отказаться можно командой /stop. Это не влияет на получение открытки.", "en": "📣 You opted in to news, promotions and gift offers in Telegram. Unsubscribe with /stop. This does not affect your postcard.", "hy": "📣 Դու ընտրել ես նորություններ, ակցիաներ և նվերների առաջարկներ Telegram-ում։ Հրաժարվելու համար ուղարկիր /stop։ Սա չի ազդում բացիկը ստանալու վրա։"},
     "marketing_no": {"ru": "Рассылка не выбрана. Открытку всё равно можно получить.", "en": "You have not opted in to marketing. You can still collect your postcard.", "hy": "Դու չես ընտրել գովազդային հաղորդագրությունները։ Դու միևնույն է կարող ես ստանալ բացիկը։"},
@@ -27,11 +27,11 @@ COPY = {
     "unavailable": {"ru": "Ссылка на приз недоступна. Открой её из игры ещё раз.", "en": "This prize claim is unavailable. Open the claim link from the game again.", "hy": "Մրցանակի հղումն անհասանելի է։ Նորից բացիր այն խաղից։"},
     "own_contact": {"ru": "Нажми кнопку ниже, чтобы передать свой номер.", "en": "Use the button below to share your own contact.", "hy": "Սեղմիր ներքևի կոճակը՝ քո համարը փոխանցելու համար։"},
     "missing": {"ru": "Открой ссылку на приз из игры ещё раз.", "en": "Open the prize claim link from the game again.", "hy": "Նորից բացիր մրցանակի հղումը խաղից։"},
-    "collected": {"ru": "Твоя открытка уже выдана. На один номер — одна открытка.", "en": "Your postcard has already been collected. One postcard per phone number.", "hy": "Քո բացիկն արդեն ստացված է։ Մեկ հեռախոսահամարին՝ մեկ բացիկ։"},
+    "collected": {"ru": "Твоя открытка уже выдана. На один номер - одна открытка.", "en": "Your postcard has already been collected. One postcard per phone number.", "hy": "Քո բացիկն արդեն ստացված է։ Մեկ հեռախոսահամարին՝ մեկ բացիկ։"},
     "caption": {
-        "ru": "🎁 Твоя бумажная открытка ждёт тебя!\n\n📍 BAREV, JANIK\nул. Пап Тагабор, 8, Ереван, во дворе\n\n🕛 Ждём тебя с 12:00 до 20:00\n\n🎟 Покажи этот QR-код сотруднику при получении.\nОдин номер телефона — одна открытка.",
-        "en": "🎁 Your paper postcard is waiting for you!\n\n📍 BAREV, JANIK\n8 Pap Tagavor St., Yerevan, in the courtyard\n\n🕛 12:00–20:00\n\n🎟 Show this QR code to the staff to collect your postcard.\nOne phone number — one postcard.",
-        "hy": "🎁 Քո թղթե բացիկը սպասում է քեզ։\n\n📍 BAREV, JANIK\nՊապ Թագավորի փ. 8, Երևան, բակում\n\n🕛 12:00–20:00\n\n🎟 Բացիկը ստանալու համար այս QR կոդը ցույց տուր աշխատակցին։\nՄեկ հեռախոսահամարին՝ մեկ բացիկ։",
+        "ru": "🎁 Твоя бумажная открытка ждёт тебя!\n\n📍 BAREV, JANIK\nул. Пап Тагавор, 8, Ереван, во дворе\n\n🕛 Ждём тебя с 12:00 до 20:00\n\n🎟 Покажи этот QR-код сотруднику при получении.\nОдин номер телефона - одна открытка.",
+        "en": "🎁 Your paper postcard is waiting for you!\n\n📍 BAREV, JANIK\n8 Pap Tagavor St., Yerevan, in the courtyard\n\n🕛 12:00-20:00\n\n🎟 Show this QR code to the staff to collect your postcard.\nOne phone number - one postcard.",
+        "hy": "🎁 Քո թղթե բացիկը սպասում է քեզ։\n\n📍 BAREV, JANIK\nՊապ Թագավորի փ. 8, Երևան, բակում\n\n🕛 12:00-20:00\n\n🎟 Բացիկը ստանալու համար այս QR կոդը ցույց տուր աշխատակցին։\nՄեկ հեռախոսահամարին՝ մեկ բացիկ։",
     },
     "existing": {"ru": "🎟 Приз уже оформлен. Повторный QR-код не выдаётся.\n\nИграй дальше сколько хочешь и отправляй электронные открытки друзьям!", "en": "🎟 This prize has already been claimed. No second QR code is issued.\n\nKeep playing and send digital postcards to your friends!", "hy": "🎟 Մրցանակն արդեն ձևակերպված է։ Կրկնակի QR կոդ չի տրամադրվում։\n\nՇարունակիր խաղալ և էլեկտրոնային բացիկներ ուղարկել ընկերներիդ։"},
 }
@@ -62,7 +62,7 @@ def register_reward_handlers(router, rewards, bot, admin_chats, is_admin, bot_us
                     try:
                         await bot.send_message(
                             admin_id,
-                            "🎁 Оформлен приз — одна бумажная открытка\n\n"
+                            "🎁 Оформлен приз - одна бумажная открытка\n\n"
                             f"👤 {username}\n"
                             f"📱 {reward['phone_number'] or 'Номер не указан'}\n"
                             f"🆔 Telegram ID {reward['telegram_id']}\n"
@@ -102,7 +102,7 @@ def register_reward_handlers(router, rewards, bot, admin_chats, is_admin, bot_us
         await message.answer(
             "🎁 Призы и контакты\n\n"
             f"Всего {len(entries)} · ожидают получения {sum(not row['redeemed_at'] for row in entries)}\n"
-            "На один номер телефона — один код и одна открытка."
+            "На один номер телефона - один код и одна открытка."
         )
         for reward in entries[offset:offset + 10]:
             username = "@" + reward["telegram_username"] if reward["telegram_username"] else "Ник не указан"
