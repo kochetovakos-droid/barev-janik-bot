@@ -347,8 +347,8 @@ const barevCopy = {
     "Одна бумажная открытка на номер телефона и Telegram-аккаунт, за обе игры вместе.",
     "Մեկ թղթե բացիկ՝ մեկ հեռախոսահամարի և Telegram հաշվի համար՝ երկու խաղերի ընթացքում։"
   ],
-  "One phone number and Telegram account — one paper postcard across both games. You can keep playing as much as you like.": [
-    "Один номер телефона и Telegram-аккаунт — одна бумажная открытка за обе игры вместе. Играть можно сколько угодно.",
+  "One phone number and Telegram account - one paper postcard across both games. You can keep playing as much as you like.": [
+    "Один номер телефона и Telegram-аккаунт - одна бумажная открытка за обе игры вместе. Играть можно сколько угодно.",
     "Մեկ հեռախոսահամար և Telegram հաշիվ՝ մեկ թղթե բացիկ երկու խաղերի ընթացքում։ Խաղալ կարող ես անսահմանափակ։"
   ],
   "Saving your tree…": ["Сохраняем твою ёлочку…", "Պահպանում ենք քո տոնածառը…"],
