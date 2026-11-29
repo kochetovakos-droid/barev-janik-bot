@@ -2,7 +2,9 @@
 from contextlib import closing
 from html import escape
 import re
+import secrets
 import sqlite3
+from urllib.parse import urlparse
 from datetime import datetime, timedelta, timezone
 
 from aiohttp import web
@@ -15,6 +17,28 @@ WEB_METHODS = {"web_share", "web_download"}
 METHODS = ("telegram", "web_share", "web_download")
 CARD_ID = re.compile(r"[a-z0-9_-]{1,64}")
 WEB_EVENT_ID = re.compile(r"[a-f0-9]{32}")
+VISITOR_COOKIE = "bj_v"
+SOURCE = re.compile(r"[a-z0-9_-]{1,32}")
+SOURCE_TITLES = {
+    "postcard": "QR на открытках",
+    "instagram": "Instagram",
+    "telegram": "Telegram",
+    "direct": "Напрямую или бумажный QR",
+}
+ACTIONS = {
+    "call_answer": "Ответили на звонок",
+    "call_decline": "Сбросили звонок",
+    "save_contact": "Сохранили контакт",
+    "maps": "Открыли карту",
+    "instagram": "Перешли в Instagram",
+    "phone": "Нажали «Позвонить»",
+    "postcards": "Открыли выбор открыток",
+    "catalogue": "Открыли каталог",
+    "game_open": "Открыли игру с корзиной",
+    "tree_open": "Открыли игру с ёлкой",
+    "music_open": "Открыли пластинку",
+    "music_play": "Включили песню",
+}
 CARD_TITLES = {
     "plain_blue": "Синяя",
     "plain_lilac": "Сиреневая",
@@ -48,6 +72,88 @@ class PostcardStats:
             columns = {row[1] for row in db.execute("PRAGMA table_info(postcard_events)")}
             if "created_at" not in columns:
                 db.execute("ALTER TABLE postcard_events ADD COLUMN created_at TEXT")
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS page_visits (
+                    visitor TEXT NOT NULL,
+                    source TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+            db.execute("""
+                CREATE TABLE IF NOT EXISTS page_actions (
+                    visitor TEXT NOT NULL,
+                    action TEXT NOT NULL,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                )
+            """)
+
+    @staticmethod
+    def visitor(request):
+        value = request.cookies.get(VISITOR_COOKIE, "")
+        return value if WEB_EVENT_ID.fullmatch(value) else ""
+
+    def page_visit(self, request, response):
+        """Count one opening of the call page and where the visitor came from."""
+        visitor = self.visitor(request)
+        if not visitor:
+            visitor = secrets.token_hex(16)
+            response.set_cookie(VISITOR_COOKIE, visitor, max_age=2 * 365 * 24 * 3600,
+                                samesite="Lax", secure=request.secure, httponly=True)
+        source = (request.query.get("from") or "").strip().lower()
+        if not SOURCE.fullmatch(source):
+            host = (urlparse(request.headers.get("Referer", "")).hostname or "").lower()
+            if "instagram" in host:
+                source = "instagram"
+            elif host in ("t.me", "telegram.org", "web.telegram.org") or host.endswith(".telegram.org"):
+                source = "telegram"
+            else:
+                source = "direct"
+        try:
+            with closing(sqlite3.connect(self.path)) as db, db:
+                db.execute("INSERT INTO page_visits (visitor, source) VALUES (?, ?)", (visitor, source))
+        except sqlite3.Error:
+            pass
+
+    async def web_action(self, request):
+        if request.content_type != "application/json" or not 0 < (request.content_length or 0) <= 128:
+            raise web.HTTPBadRequest()
+        try:
+            action = (await request.json())["a"]
+        except (ValueError, TypeError, KeyError):
+            raise web.HTTPBadRequest() from None
+        if not isinstance(action, str) or action not in ACTIONS:
+            raise web.HTTPBadRequest()
+        visitor = self.visitor(request) or "anonymous"
+        with closing(sqlite3.connect(self.path)) as db, db:
+            db.execute("INSERT INTO page_actions (visitor, action) VALUES (?, ?)", (visitor, action))
+        return web.Response(status=204)
+
+    def page_report(self):
+        week_start = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%d %H:%M:%S")
+        with closing(sqlite3.connect(self.path)) as db:
+            total = db.execute("SELECT COUNT(*), COUNT(DISTINCT visitor) FROM page_visits").fetchone()
+            week = db.execute("SELECT COUNT(*), COUNT(DISTINCT visitor) FROM page_visits WHERE created_at >= ?",
+                              (week_start,)).fetchone()
+            sources = db.execute("SELECT source, COUNT(*), COUNT(DISTINCT visitor) FROM page_visits "
+                                 "GROUP BY source ORDER BY COUNT(*) DESC").fetchall()
+            actions = dict((a, (n, u)) for a, n, u in db.execute(
+                "SELECT action, COUNT(*), COUNT(DISTINCT visitor) FROM page_actions GROUP BY action"))
+        lines = [
+            "<b>Карточка-звонок</b>",
+            f"Открытий · {total[0]} (людей · {total[1]})",
+            f"За последние 7 дней · {week[0]} (людей · {week[1]})",
+            "",
+            "<b>Откуда пришли</b> · открытий / людей",
+        ]
+        if sources:
+            lines += [f"{escape(SOURCE_TITLES.get(s, s))} · {n} / {u}" for s, n, u in sources]
+        else:
+            lines.append("Пока никого.")
+        lines += ["", "<b>Что делали</b> · раз / людей"]
+        lines += [f"{title} · {actions.get(key, (0, 0))[0]} / {actions.get(key, (0, 0))[1]}"
+                  for key, title in ACTIONS.items()]
+        lines += ["", "Учёт ведётся с момента подключения. Один человек = один браузер на одном телефоне."]
+        return "\n".join(lines)
 
     def record(self, event_id, card_id, method):
         with closing(sqlite3.connect(self.path)) as db, db:
@@ -104,7 +210,7 @@ class PostcardStats:
             "\nДля отправок из бота включи Inline Feedback 100% в @BotFather."
         )
         if not cards:
-            return [header + "\n\nПока нет зарегистрированных действий."]
+            return [header + "\n\nПока нет зарегистрированных действий.", self.page_report()]
 
         available = set(self.list_cards())
         lines = []
@@ -120,7 +226,7 @@ class PostcardStats:
             + "<b>По открыткам</b>\nTelegram / «Поделиться» / скачивания\n"
             + "\n".join(lines[offset:offset + 15])
             for offset in range(0, len(lines), 15)
-        ]
+        ] + [self.page_report()]
 
     def register_telegram(self, router, is_admin):
         async def send_report(message):
