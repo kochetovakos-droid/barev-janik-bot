@@ -1015,5 +1015,20 @@ function flakes(screen) {
 })();
 })();
 </script>
+<script>
+/* BAREV, JANIK: count what people do on the call page (no personal data) */
+(() => {
+  const send = a => { try { fetch("/api/page-actions", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ a }), keepalive: true, credentials: "same-origin" }).catch(() => {}); } catch (e) {} };
+  const map = [[".accept", "call_answer"], [".decline", "call_decline"], [".vcf", "save_contact"], ['a[href*="maps.google"]', "maps"],
+    ['a[href*="instagram.com"]', "instagram"], ['a[href^="tel:"]', "phone"], [".open-catalogue", "catalogue"], [".send", "postcards"],
+    ['[data-game="game"]', "game_open"], ['[data-game="tree"]', "tree_open"], [".record-toggle", "music_open"]];
+  document.addEventListener("click", e => {
+    const t = e.target instanceof Element ? e.target : null; if (!t) return;
+    const track = t.closest(".music-track");
+    if (track) { if (track.getAttribute("aria-pressed") !== "true") send("music_play"); return; }
+    for (const [sel, a] of map) if (t.closest(sel)) { send(a); break; }
+  }, true);
+})();
+</script>
 </body>
 </html>
