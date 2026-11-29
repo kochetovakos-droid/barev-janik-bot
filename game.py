@@ -61,7 +61,7 @@ class Game:
     async def page(self, request):
         if request.path == "/game":
             raise web.HTTPFound("/?view=menu#game")
-        return web.FileResponse(GAME_TEMPLATE)
+        return web.FileResponse(GAME_TEMPLATE, headers={"Cache-Control": "no-cache"})
 
     async def start(self, request):
         now = time.time()
