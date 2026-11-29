@@ -194,7 +194,7 @@ async def add(m: Message):
 
 
 async def page(_):
-    return web.FileResponse(BASE / "page.html")
+    return web.FileResponse(BASE / "page.html", headers={"Cache-Control": "no-cache"})
 
 
 async def ui_language(_):
