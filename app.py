@@ -19,7 +19,7 @@ BASE = Path(__file__).parent
 TOKEN = os.environ["BOT_TOKEN"]
 ADMINS = {a.strip().lstrip("@").lower() for a in os.environ.get("ADMINS", "").split(",") if a.strip()}
 DOMAIN = os.environ.get("PUBLIC_URL") or (("https://" + os.environ["RAILWAY_PUBLIC_DOMAIN"]) if os.environ.get("RAILWAY_PUBLIC_DOMAIN") else "")
-QR_URL = os.environ.get("QR_URL") or DOMAIN or "https://instagram.com/barev.janik"
+QR_URL = os.environ.get("POSTCARD_QR_URL") or ((DOMAIN.rstrip("/") + "/?from=postcard") if DOMAIN else "https://instagram.com/barev.janik")
 DATA = Path(os.environ.get("DATA_DIR") or ("/data" if Path("/data").exists() else BASE / "data"))
 SRC, OUT, DB = DATA / "src", DATA / "cards", DATA / "cards.json"
 
@@ -33,7 +33,8 @@ FM = ImageFont.truetype(str(BASE / "Medium.otf"), 21)
 def qr_img():
     q = qrcode.QRCode(border=1, box_size=10, error_correction=qrcode.constants.ERROR_CORRECT_M)
     q.add_data(QR_URL); q.make()
-    return q.make_image(fill_color=BLUE, back_color="white").convert("RGB").resize((128, 128), Image.NEAREST)
+    n = q.modules_count + 2; px = n * max(3, round(128 / n))  # whole pixels per module, about 128 px
+    return q.make_image(fill_color=BLUE, back_color="white").convert("RGB").resize((px, px), Image.NEAREST)
 
 
 def render(src: Path, out: Path, qr):
@@ -193,8 +194,10 @@ async def add(m: Message):
     await m.answer_photo(FSInputFile(OUT / f"{cid}.jpg"), caption=f"Added: {cid}\nDelete: /del {cid}")
 
 
-async def page(_):
-    return web.FileResponse(BASE / "page.html", headers={"Cache-Control": "no-cache"})
+async def page(request):
+    response = web.FileResponse(BASE / "page.html", headers={"Cache-Control": "no-cache"})
+    postcard_stats.page_visit(request, response)
+    return response
 
 
 async def ui_language(_):
@@ -222,6 +225,7 @@ async def main():
     app.router.add_get("/ui-language.js", ui_language)
     app.router.add_get(r"/music/{filename:barev-(?:one|two)\.mp3}", music)
     app.router.add_post("/api/postcard-events", postcard_stats.web_event)
+    app.router.add_post("/api/page-actions", postcard_stats.web_action)
     game.routes(app)
     tree.routes(app)
     runner = web.AppRunner(app); await runner.setup()
