@@ -14,6 +14,7 @@ from tree import Tree
 from game_rewards import Rewards
 from game_telegram import register_reward_handlers
 from postcard_stats import PostcardStats
+from catalog import Catalog
 
 BASE = Path(__file__).parent
 TOKEN = os.environ["BOT_TOKEN"]
@@ -98,6 +99,7 @@ tree = Tree(rewards, lambda: ME["u"])
 register_reward_handlers(dp, rewards, bot, lambda: rewards.admin_chats(ADMINS), is_admin, lambda: ME["u"])
 postcard_stats = PostcardStats(DATA / "postcard-stats.sqlite3", load, DOMAIN)
 postcard_stats.register_telegram(dp, is_admin)
+catalog = Catalog(DATA, bot, lambda: rewards.admin_chats(ADMINS))
 
 
 def card_kb(i, ids):
@@ -181,12 +183,27 @@ async def delete(m: Message):
     await m.answer(f"Deleted: {cid}")
 
 
+@dp.message(Command("products"))
+async def products(m: Message):
+    if is_admin(m):
+        await catalog.listing(m)
+
+
+@dp.message(Command("pdel"))
+async def product_delete(m: Message):
+    if is_admin(m):
+        await catalog.delete(m)
+
+
 @dp.message(F.photo | (F.document & F.document.mime_type.startswith("image/")))
 async def add(m: Message):
     if not is_admin(m):
         return
     obj = m.photo[-1] if m.photo else m.document
     buf = io.BytesIO(); await bot.download(obj, destination=buf)
+    if "|" in (m.caption or ""):
+        buf.seek(0)
+        return await catalog.add(m, buf)
     cid = uuid.uuid4().hex[:8]
     Image.open(buf).convert("RGB").save(SRC / f"{cid}.jpg", quality=92)
     render(SRC / f"{cid}.jpg", OUT / f"{cid}.jpg", qr_img())
@@ -202,6 +219,14 @@ async def page(request):
 
 async def ui_language(_):
     return web.FileResponse(BASE / "ui-language.js", headers={"Content-Type": "text/javascript; charset=utf-8"})
+
+
+async def catalog_page(request):
+    return web.FileResponse(BASE / "catalog.html", headers={"Cache-Control": "no-cache"})
+
+
+async def font(request):
+    return web.FileResponse(BASE / request.match_info["name"], headers={"Content-Type": "font/otf", "Cache-Control": "public, max-age=604800"})
 
 
 async def music(request):
@@ -226,6 +251,9 @@ async def main():
     app.router.add_get(r"/music/{filename:barev-(?:one|two)\.mp3}", music)
     app.router.add_post("/api/postcard-events", postcard_stats.web_event)
     app.router.add_post("/api/page-actions", postcard_stats.web_action)
+    app.router.add_get("/catalog", catalog_page)
+    app.router.add_get(r"/fonts/{name:(?:Heavy|Medium)\.otf}", font)
+    catalog.routes(app)
     game.routes(app)
     tree.routes(app)
     runner = web.AppRunner(app); await runner.setup()
