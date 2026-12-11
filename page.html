@@ -244,7 +244,7 @@
           <a class="chip" href="tel:+37477881576"><b data-copy="Call us">Call us</b><span data-copy="+374 77 88 15 76 · delivery in Yerevan">+374 77 88 15 76 · delivery in Yerevan</span></a>
         </div>
         <button class="send"><div><b data-copy="Send a barev">Send a barev</b><span data-copy="a free postcard for someone dear">a free postcard for someone dear</span></div><em>→</em></button>
-        <button class="send open-catalogue"><div><b data-copy="Catalogue · soon">Catalogue · soon</b><span data-copy="play for a free postcard">play for a free postcard</span></div><em aria-hidden="true">→</em></button>
+        <button class="send open-catalogue"><div><b data-copy="Catalogue">Catalogue</b><span data-copy="T-shirts · games for a postcard">T-shirts · games for a postcard</span></div><em aria-hidden="true">→</em></button>
       </div>
       <canvas class="balls"></canvas>
       <div class="toast"></div>
@@ -285,7 +285,8 @@
     <div class="screen pick catalogue hidden">
       <div class="bar"><button class="back" data-copy="← Back">← Back</button></div>
       <h2 data-copy="Catalogue">Catalogue</h2>
-      <p data-copy="Our catalogue is coming soon. For now, choose a game and win a paper postcard!">Our catalogue is coming soon. For now, choose a game and win a paper postcard!</p>
+      <a class="go to-catalog" href="/catalog" data-copy="T-shirts made in Yerevan →">T-shirts made in Yerevan →</a>
+      <p data-copy="Or choose a game and win a paper postcard!">Or choose a game and win a paper postcard!</p>
       <a class="go" href="/game" data-game="game" data-copy="Shoot a barev →">Shoot a barev →</a>
       <a class="go" href="/tree" data-game="tree" data-copy="Dress the tree →">Dress the tree →</a>
       <p class="prize-limit" data-copy="One phone number and Telegram account - one paper postcard across both games. You can keep playing as much as you like.">One phone number and Telegram account - one paper postcard across both games. You can keep playing as much as you like.</p>
@@ -600,6 +601,7 @@ Promise.all([document.fonts.load('800 20px "Futura PT"').catch(() => {}), fetch(
   $(".back").onclick = () => pick.classList.add("hidden");
   const catalogue = $(".catalogue");
   $(".open-catalogue").onclick = () => catalogue.classList.remove("hidden");
+  for (const a of document.querySelectorAll(".to-catalog")) a.onclick = () => { const th = [...document.body.classList].find(c => /^t-(blue|lilac|green)$/.test(c)); if (th) a.href = "/catalog?t=" + th; };
   $(".catalogue .back").onclick = () => catalogue.classList.add("hidden");
   const gameFrames = { game: document.getElementById("game-frame"), tree: document.getElementById("tree-frame") };
   const syncGame = () => {
