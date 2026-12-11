@@ -8,12 +8,19 @@ from PIL import Image
 from aiohttp import web
 from aiogram.types import FSInputFile, Message
 
-SERIES = {"bright": "яркая серия", "knit": "вязаная серия"}
-COLORS = {"blue": "синяя", "green": "зелёная", "lilac": "сиреневая"}
+SERIES = {"poster": "коллекция Poster", "sweater": "коллекция Sweater", "yarn": "коллекция Yarn"}
+ALIASES = {"bright": "poster", "knit": "sweater"}
+CATS = {"tshirt": "Футболка", "longsleeve": "Лонгслив", "hoodie": "Толстовка", "tote": "Шопер", "postcard": "Открытка"}
+COLORS = {"blue": "синяя", "green": "зелёная", "lilac": "сиреневая", "pink": "розовая", "lime": "лаймовая"}
+TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL"]
 HELP = ("Формат подписи к фото:\nНазвание | цена | размеры через запятую | цвета через запятую | примечание\n"
         "Например: Hoodie | 15000 | S,M,L | Blue,Lilac | Notebook as a gift\nПустые поля можно пропустить.\n\n"
-        "Футболки для каталога: knit blue | 12000 или bright green | 12000\n"
-        "Серии: bright, knit. Цвета: blue, green, lilac.")
+        "Каталог: вид коллекция цвет | цена | размеры\n"
+        "Например: tshirt yarn blue | 12000\n"
+        "Виды: tshirt, longsleeve, hoodie, tote, postcard\n"
+        "Коллекции: poster, sweater, yarn\n"
+        "Цвета: blue, green, lilac, pink, lime\n"
+        "Футболкам размеры XS-2XL ставятся сами.")
 
 
 class Catalog:
@@ -36,12 +43,16 @@ class Catalog:
         split = lambda i: [x.strip() for x in parts[i].split(",") if x.strip()] if len(parts) > i else []
         p = {"name": parts[0], "price": int(price), "sizes": split(2), "colors": split(3),
              "note": parts[4] if len(parts) > 4 else ""}
-        words = parts[0].lower().split()
+        words = [ALIASES.get(w, w) for w in parts[0].lower().split()]
+        cat = next((w for w in words if w in CATS), "")
         series = next((w for w in words if w in SERIES), "")
         color = next((w for w in words if w in COLORS), "")
-        if series or color:
-            p["series"], p["color"] = series, color
-            p["name"] = "Футболка" + (", " + SERIES[series] if series else "") + (", " + COLORS[color] if color else "")
+        if cat or series or color:
+            cat = cat or "tshirt"
+            p["cat"], p["series"], p["color"] = cat, series, color
+            p["name"] = CATS[cat] + (", " + SERIES[series] if series else "") + (", " + COLORS[color] if color else "")
+            if cat == "tshirt" and not p["sizes"]:
+                p["sizes"] = TSHIRT_SIZES
         return p
 
     # ---- telegram (admin) ----
