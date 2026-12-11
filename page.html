@@ -364,10 +364,18 @@ function withMsg(img, text) {
 const viewport = window.visualViewport;
 function updateScreenHeight() {
   if (viewport && viewport.scale !== 1) return;
-  const height = viewport?.height || window.innerHeight;
+  const vh = viewport?.height || window.innerHeight, ih = window.innerHeight || vh;
+  const height = vh < ih * .75 ? vh : Math.max(vh, ih);
   document.documentElement.style.setProperty("--screen-height", height + "px");
 }
 updateScreenHeight();
+[300, 1000, 2500].forEach(ms => setTimeout(updateScreenHeight, ms));
+function paintPageBackground() {
+  const bg = getComputedStyle(document.body).getPropertyValue("--bg").trim();
+  if (bg) { document.documentElement.style.background = bg; document.body.style.background = bg; }
+}
+new MutationObserver(paintPageBackground).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+paintPageBackground();
 window.addEventListener("resize", updateScreenHeight);
 viewport?.addEventListener("resize", updateScreenHeight);
 
