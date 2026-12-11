@@ -37,41 +37,51 @@ h1{font:800 34px/1.05 "Futura PT",system-ui;margin:22px 0 4px;text-align:left}
 .row::-webkit-scrollbar{display:none}
 .mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);border-radius:16px;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
 .mini .p{background:#fff;padding:7px 7px 9px;box-shadow:3px 4px 0 var(--ink)}
-.mini img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;background:#2d4a36}
+.mini img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2d4a36}
 .mini b{display:block;font:800 14px "Futura PT",system-ui;margin-top:6px}
 .mini em{font:800 17px "Futura PT",system-ui;font-style:normal}
 .mini .tape{width:48px;margin-left:-24px;top:9px;height:14px}
 .empty{font:500 17px "Futura PT",system-ui;padding:20px 0}
-.sheet{position:fixed;inset:0;background:rgba(10,26,85,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet{position:fixed;inset:0;background:var(--nz),#F7F3EA;display:flex;justify-content:center;z-index:9}
 .sheet[hidden]{display:none}
-.box{width:100%;max-width:480px;background:var(--nz),#F7F3EA;border-radius:22px 22px 0 0;padding:16px 16px max(22px,env(safe-area-inset-bottom));max-height:94vh;overflow:auto;text-align:left}
-.bar{display:flex;justify-content:flex-end}
-.close{border:0;background:none;font:800 28px/1 system-ui;cursor:pointer;padding:0 4px}
-.big{position:relative;background:var(--nz),var(--bg);border-radius:20px;padding:30px 14px 14px;box-shadow:5px 6px 0 var(--ink)}
+.box{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));text-align:left}
+.bar{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;min-height:40px}
+.bar .back2{font:800 17px "Futura PT",system-ui;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.close{border:0;background:none;font:800 30px/1 system-ui;cursor:pointer;padding:2px 6px;color:var(--ink)}
+.step{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+.step[hidden]{display:none}
+.big{flex:1 1 auto;min-height:0;position:relative;background:var(--nz),var(--bg);color:var(--on);border-radius:20px;padding:30px 16px 16px;box-shadow:5px 6px 0 var(--ink);display:flex;flex-direction:column;margin-top:4px}
 .big .tape{width:84px;margin-left:-42px;top:16px;height:20px}
-.big .p{background:#fff;padding:10px;box-shadow:4px 5px 0 var(--ink)}
-.big img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
-.big h3{margin:12px 2px 2px;font:800 20px/1.1 "Futura PT",system-ui}
-.sub{display:block;font:500 14px/1.3 "Futura PT",system-ui;opacity:.8;margin:0 2px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px}
-.chips span{font:500 13px "Futura PT",system-ui;padding:4px 10px;border-radius:20px;border:1.5px solid var(--ink)}
-.lbl{display:block;font:500 14px "Futura PT",system-ui;margin:12px 2px 6px}
-.dots{display:flex;gap:10px;margin:0 2px}
-.dots button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
+.ph{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
+.ph{align-items:center}
+.ph .p{background:#fff;padding:9px;box-shadow:4px 5px 0 var(--ink)}
+.ph img{display:block;width:auto;aspect-ratio:2/3;object-fit:cover}
+.info{flex:0 0 auto;padding-top:14px}
+.info h3{margin:0;font:800 18px/1.2 "Futura PT",system-ui}
+.desc{font:500 13px/1.35 "Futura PT",system-ui;opacity:.85;margin-top:4px}
+.dots{display:flex;gap:10px;margin-top:12px}
+.dots button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
 .dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
-.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px}
-.sizes button{border:1.5px solid var(--ink);background:#fff;border-radius:10px;min-width:46px;padding:8px 10px;font:800 15px "Futura PT",system-ui;cursor:pointer}
-.sizes button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
-.buy{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0;gap:10px}
+.buy{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
 .price{font:800 26px "Futura PT",system-ui;white-space:nowrap}
-.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT",system-ui;padding:12px 20px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
+.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translate(3px,4px);box-shadow:none}
-label.f{display:block;font:500 14px "Futura PT",system-ui;margin:14px 0 5px}
-input,textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px}
-textarea{min-height:70px;resize:vertical}
-.send{width:100%;margin-top:18px}
+.mini2{display:flex;gap:14px;align-items:center;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:12px;box-shadow:4px 5px 0 var(--ink);margin-top:4px}
+.mini2 .p{background:#fff;padding:5px;box-shadow:3px 4px 0 var(--ink);flex:0 0 auto}
+.mini2 img{display:block;width:72px;aspect-ratio:2/3;object-fit:cover}
+.mini2 b{display:block;font:800 16px/1.2 "Futura PT",system-ui}
+.mini2 span{display:block;font:500 13px/1.3 "Futura PT",system-ui;opacity:.85;margin-top:3px}
+.mini2 em{display:block;font:800 20px "Futura PT",system-ui;font-style:normal;margin-top:6px}
+.pick{font:800 22px "Futura PT",system-ui;margin:22px 0 10px}
+.sizes{display:flex;gap:6px}
+.sizes button{flex:1;min-width:0;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:10px 0;font:800 15px "Futura PT",system-ui;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
+.sizes.warn button{border-color:#E5484D;box-shadow:0 0 0 2px #E5484D}
+label.f{display:block;font:500 14px "Futura PT",system-ui;margin:16px 0 5px}
+input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px}
+.send{width:100%;margin-top:20px}
 .msg{font:500 15px "Futura PT",system-ui;margin-top:10px;min-height:1em}
-.done{font:800 22px/1.2 "Futura PT",system-ui;padding:24px 0 8px}
+.done{font:800 22px/1.25 "Futura PT",system-ui;padding:30px 2px 8px}
 </style></head>
 <body class="t-blue">
 <canvas id="snow"></canvas>
@@ -87,22 +97,28 @@ textarea{min-height:70px;resize:vertical}
 
 <div class="sheet" hidden>
   <div class="box">
-    <div class="bar"><button type="button" class="close" aria-label="Close">×</button></div>
-    <div class="big"><div class="tape"></div><div class="p"><img alt="">
-      <h3 id="pt"></h3><span class="sub" id="ps"></span>
-      <div class="chips" id="pc"></div>
-      <div id="colorWrap"><span class="lbl" data-t="color"></span><div class="dots" id="dots"></div></div>
-      <div id="sizeWrap"><span class="lbl" data-t="size"></span><div class="sizes" id="sizes"></div></div>
-      <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
-    </div></div>
-    <form id="form" novalidate hidden>
-      <label class="f" for="o-name" data-t="name"></label><input id="o-name" name="name" autocomplete="name" maxlength="60">
-      <label class="f" for="o-phone" data-t="phone"></label><input id="o-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+374">
-      <label class="f" for="o-note" data-t="note"></label><textarea id="o-note" name="note" maxlength="300"></textarea>
-      <button class="btn send" type="submit" data-t="send"></button>
-      <div class="msg" role="status"></div>
-    </form>
-    <div class="done" hidden data-t="done"></div>
+    <div class="bar"><button type="button" class="back2" id="back2" hidden></button><span></span><button type="button" class="close" aria-label="Close">×</button></div>
+    <div class="step" id="step1">
+      <div class="big"><div class="tape"></div>
+        <div class="ph"><div class="p"><img id="pimg" alt=""></div></div>
+        <div class="info"><h3 id="ps"></h3><div class="desc" id="pc"></div>
+          <div class="dots" id="dots"></div>
+          <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
+        </div>
+      </div>
+    </div>
+    <div class="step" id="step2" hidden>
+      <div class="mini2"><div class="p"><img id="pimg2" alt=""></div><div><b id="ps2"></b><span id="pcol2"></span><em id="pp2"></em></div></div>
+      <form id="form" novalidate>
+        <div class="pick" data-t="pickTitle"></div>
+        <div class="sizes" id="sizes"></div>
+        <label class="f" for="o-name" data-t="name"></label><input id="o-name" name="name" autocomplete="name" maxlength="60">
+        <label class="f" for="o-phone" data-t="phone"></label><input id="o-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+374">
+        <button class="btn send" type="submit" data-t="send"></button>
+        <div class="msg" role="status"></div>
+      </form>
+      <div class="done" hidden data-t="done"></div>
+    </div>
   </div>
 </div>
 
@@ -123,6 +139,7 @@ const T = {
          ["100% хлопок","Принт А3","Сделано в Ереване","Открытка в подарок"],
          ["100% բամբակ","A3 տպագիր","Արված է Երևանում","Բացիկ նվեր"]],
   color:["Colour","Цвет","Գույն"], size:["Size","Размер","Չափս"],
+  pickTitle:["Choose your size","Выберите размер","Ընտրեք չափսը"], back2:["← Back","← Назад","← Հետ"],
   order:["Order","Заказать","Պատվիրել"],
   name:["Your name","Ваше имя","Ձեր անունը"],
   phone:["Phone or Telegram number","Телефон или номер в Telegram","Հեռախոս կամ Telegram համար"],
@@ -192,50 +209,64 @@ function render() {
 window.addEventListener("hashchange", () => { sheet.hidden = true; render(); window.scrollTo(0, 0); });
 for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem(LKEY, lang); } catch {} render(); };
 
-function sub(p) { return [p.cat ? t("one_" + p.cat) : p.name, p.series ? COLNAME[p.series] + " · " + t(p.series) : "", p.color ? t(p.color) : ""].filter(Boolean).join(" · "); }
+function title(p) { return [p.cat ? t("one_" + p.cat) : p.name, p.series ? COLNAME[p.series] : ""].filter(Boolean).join(" · "); }
+function desc(p) { return [p.series ? t(p.series) : "", p.color ? t(p.color) : ""].filter(Boolean).join(" · "); }
+const step1 = document.getElementById("step1"), step2 = document.getElementById("step2"), back2 = document.getElementById("back2");
 function fillItem() {
   const p = current;
-  sheet.querySelector(".big img").src = `/products/${p.id}.jpg`;
-  document.getElementById("pt").textContent = "BAREV, JANIK";
-  document.getElementById("ps").textContent = sub(p);
-  document.getElementById("pc").innerHTML = (p.cat === "tshirt" ? T.chips[IDX[lang]] : []).concat(p.note ? [p.note] : []).map(c => `<span>${esc(c)}</span>`).join("");
+  document.getElementById("pimg").src = `/products/${p.id}.jpg`;
+  document.getElementById("ps").textContent = title(p);
+  const chips = (p.cat === "tshirt" ? T.chips[IDX[lang]] : []).concat(p.note ? [p.note] : []);
+  document.getElementById("pc").textContent = [desc(p)].concat(chips).filter(Boolean).join(" · ");
   document.getElementById("pp").textContent = price(p.price);
   const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
-  document.getElementById("colorWrap").hidden = sibs.length < 2;
   const dots = document.getElementById("dots");
+  dots.hidden = sibs.length < 2;
   dots.innerHTML = sibs.map(x => `<button type="button" data-id="${esc(x.id)}" aria-label="${esc(t(x.color))}" aria-pressed="${x.id === p.id}" style="background:${HEX[x.color] || "#ccc"}"></button>`).join("");
-  for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); fillItem(); };
-  document.getElementById("sizeWrap").hidden = !p.sizes.length;
+  for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); size = ""; fillItem(); };
+  document.getElementById("pimg2").src = `/products/${p.id}.jpg`;
+  document.getElementById("ps2").textContent = title(p);
+  document.getElementById("pcol2").textContent = desc(p);
+  document.getElementById("pp2").textContent = price(p.price);
+  form.querySelector(".pick").hidden = !p.sizes.length;
   const sz = document.getElementById("sizes");
+  sz.hidden = !p.sizes.length;
   sz.innerHTML = p.sizes.map(s => `<button type="button" aria-pressed="${s === size}">${esc(s)}</button>`).join("");
-  for (const b of sz.querySelectorAll("button")) b.onclick = () => { size = b.textContent; msg.textContent = ""; fillItem(); };
+  for (const b of sz.querySelectorAll("button")) b.onclick = () => { size = b.textContent; sz.classList.remove("warn"); msg.textContent = ""; fillItem(); };
+  back2.textContent = t("back2");
+}
+function fitPhoto() {
+  const ph = document.querySelector(".ph"), im = document.getElementById("pimg");
+  if (step1.hidden || !ph.clientHeight) return;
+  const h = Math.max(120, Math.min(ph.clientHeight - 18, (ph.clientWidth - 18) * 1.5));
+  im.style.height = h + "px"; im.style.width = (h / 1.5) + "px";
+}
+addEventListener("resize", fitPhoto);
+function showStep(n) {
+  step1.hidden = n !== 1; step2.hidden = n !== 2; back2.hidden = n !== 2;
+  if (n === 2) { form.hidden = false; step2.querySelector(".done").hidden = true; msg.textContent = ""; }
+  if (n === 1) requestAnimationFrame(fitPhoto);
 }
 function openItem(id) {
   current = items.find(p => p.id === id); if (!current) return;
-  size = ""; form.hidden = true; sheet.querySelector(".done").hidden = true; msg.textContent = "";
-  document.getElementById("toForm").hidden = false;
-  fillItem(); sheet.hidden = false; sheet.querySelector(".box").scrollTop = 0;
+  size = ""; fillItem(); sheet.hidden = false; showStep(1);
 }
-document.getElementById("toForm").onclick = () => {
-  form.hidden = false;
-  if (current.sizes.length && !size) { msg.textContent = t("pickSize"); }
-  else { msg.textContent = ""; document.getElementById("toForm").hidden = true; }
-  setTimeout(() => form.scrollIntoView({behavior: "smooth", block: "start"}), 50);
-};
+document.getElementById("toForm").onclick = () => showStep(2);
+back2.onclick = () => showStep(1);
 sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
-sheet.onclick = e => { if (e.target === sheet) sheet.hidden = true; };
 form.onsubmit = async e => {
   e.preventDefault();
-  if (current.sizes.length && !size) { msg.textContent = t("pickSize"); return; }
+  const sz = document.getElementById("sizes");
+  if (current.sizes.length && !size) { sz.classList.add("warn"); msg.textContent = t("pickSize"); return; }
   const name = form.name.value.trim(), phone = form.phone.value.trim();
   if (!name || (phone.match(/\d/g) || []).length < 6) { msg.textContent = t("need"); return; }
   const send = form.querySelector(".send"); send.disabled = true; msg.textContent = t("sending");
   try {
     const r = await fetch("/api/order", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({id: current.id, name, phone, size, note: form.note.value.trim(), lang, color: current.color ? T[current.color][1] : ""})});
+      body: JSON.stringify({id: current.id, name, phone, size, note: "", lang, color: current.color ? T[current.color][1] : ""})});
     const d = await r.json().catch(() => ({}));
     if (!d.ok) throw 0;
-    form.hidden = true; sheet.querySelector(".done").hidden = false; document.getElementById("toForm").hidden = true;
+    form.hidden = true; step2.querySelector(".done").hidden = false;
   } catch { msg.textContent = t("fail"); }
   send.disabled = false;
 };
