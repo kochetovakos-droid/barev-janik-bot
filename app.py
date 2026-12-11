@@ -200,7 +200,13 @@ async def add(m: Message):
     if not is_admin(m):
         return
     obj = m.photo[-1] if m.photo else m.document
-    buf = io.BytesIO(); await bot.download(obj, destination=buf)
+    if (getattr(obj, "file_size", 0) or 0) > 20 * 1024 * 1024:
+        return await m.answer("Файл больше 20 МБ, бот не может его скачать. Отправь картинку как фото (со сжатием) или файл до 20 МБ.")
+    buf = io.BytesIO()
+    try:
+        await bot.download(obj, destination=buf)
+    except Exception:
+        return await m.answer("Не получилось скачать файл. Отправь его как фото (со сжатием) или файл до 20 МБ.")
     if "|" in (m.caption or ""):
         buf.seek(0)
         return await catalog.add(m, buf)
