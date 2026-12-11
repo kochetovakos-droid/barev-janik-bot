@@ -6,183 +6,262 @@
 @font-face{font-family:"Futura PT";src:url(/fonts/Heavy.otf);font-weight:800;font-display:swap}
 @font-face{font-family:"Futura PT";src:url(/fonts/Medium.otf);font-weight:500;font-display:swap}
 :root{--nz:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");--ink:#0A1A55}
-.t-blue{--bg:#1433A2;--acc:#D9F813;--accInk:#0A1A55}
-.t-lilac{--bg:#BB84EF;--acc:#D9F813;--accInk:#0A1A55}
-.t-green{--bg:#067B35;--acc:#F4729E;--accInk:#0A1A55}
+.t-blue{--bg:#1433A2;--acc:#D9F813;--on:#fff}
+.t-lilac{--bg:#BB84EF;--acc:#D9F813;--on:#0A1A55}
+.t-green{--bg:#067B35;--acc:#F4729E;--on:#fff}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--nz),#F7F3EA;color:var(--ink);font-family:"Futura PT","Noto Sans Armenian",system-ui,sans-serif;-webkit-text-size-adjust:100%}
 button,input,textarea{font:inherit;color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.back{font:800 17px "Futura PT",system-ui;color:var(--ink);text-decoration:none}
+.back{font:800 17px "Futura PT",system-ui;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .langs{display:flex;gap:6px}
 .langs button{border:1.5px solid var(--ink);background:none;border-radius:20px;padding:5px 11px;font:500 14px "Futura PT",system-ui;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
 h1{font:800 34px/1.05 "Futura PT",system-ui;margin:22px 0 4px;text-align:left}
-.lead{margin:0 0 6px;font:500 17px/1.3 "Futura PT",system-ui;text-align:left}
-h2{font:800 24px "Futura PT",system-ui;margin:30px 0 14px;text-align:left}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:28px 24px}
-.card{position:relative;border-radius:22px;background:var(--nz),var(--bg);box-shadow:6px 7px 0 var(--ink);padding:36px 20px 22px}
-.tape{position:absolute;left:50%;top:22px;width:104px;height:24px;margin-left:-52px;background:var(--acc);z-index:2;opacity:.95}
-.pol{background:#fff;padding:12px;box-shadow:5px 6px 0 var(--ink)}
-.pol img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;background:#2d4a36}
-.txt{padding:14px 4px 4px;text-align:left}
-.txt h3{margin:0;font:800 19px/1.1 "Futura PT",system-ui}
-.sub{display:block;font:500 14px/1.3 "Futura PT",system-ui;opacity:.8;margin-top:4px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips span{font:500 13px "Futura PT",system-ui;padding:4px 10px;border-radius:20px;border:1.5px solid var(--ink)}
-.row{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.price{font:800 26px "Futura PT",system-ui;white-space:nowrap}
-.btn{border:0;background:var(--nz),var(--acc);color:var(--accInk);font:800 17px "Futura PT",system-ui;padding:12px 20px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
-.btn:active{transform:translate(3px,4px);box-shadow:none}
+.lead{margin:0 0 16px;font:500 17px/1.3 "Futura PT",system-ui;text-align:left}
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
+.tile{position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:24px 11px 12px;box-shadow:5px 6px 0 var(--ink)}
+.tile .p{background:#fff;padding:8px;box-shadow:3px 4px 0 var(--ink)}
+.tile img,.tile .soon{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT",system-ui}
+.tile b{display:block;font:800 17px "Futura PT",system-ui;margin-top:8px}
+.tile i{font:500 13px "Futura PT",system-ui;font-style:normal;opacity:.8}
+.tile[disabled]{cursor:default}
+@media(max-width:520px){.cats>.tile:last-child:nth-child(odd){grid-column:1/-1;display:flex;gap:12px;align-items:center}.cats>.tile:last-child:nth-child(odd) .p{flex:0 0 38%}}
+.tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2}
+.sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;text-align:left}
+.sec b{font:800 26px "Futura PT",system-ui}.sec span{font:500 15px "Futura PT",system-ui;opacity:.75}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px 2px;margin-right:-16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.row::-webkit-scrollbar{display:none}
+.mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);border-radius:16px;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
+.mini .p{background:#fff;padding:7px 7px 9px;box-shadow:3px 4px 0 var(--ink)}
+.mini img{display:block;width:100%;aspect-ratio:5/7;object-fit:cover;background:#2d4a36}
+.mini b{display:block;font:800 14px "Futura PT",system-ui;margin-top:6px}
+.mini em{font:800 17px "Futura PT",system-ui;font-style:normal}
+.mini .tape{width:48px;margin-left:-24px;top:9px;height:14px}
 .empty{font:500 17px "Futura PT",system-ui;padding:20px 0}
-/* order sheet */
 .sheet{position:fixed;inset:0;background:rgba(10,26,85,.55);display:flex;align-items:flex-end;justify-content:center;z-index:9}
 .sheet[hidden]{display:none}
-.box{width:100%;max-width:480px;background:var(--nz),#F7F3EA;border-radius:22px 22px 0 0;padding:20px 18px max(22px,env(safe-area-inset-bottom));max-height:92vh;overflow:auto;text-align:left}
-.box .head{display:flex;gap:12px;align-items:center}
-.box .head img{width:64px;height:80px;object-fit:cover;border:4px solid #fff;box-shadow:3px 4px 0 var(--ink)}
-.box h3{margin:0;font:800 20px/1.1 "Futura PT",system-ui}
-.close{margin-left:auto;align-self:flex-start;border:0;background:none;font:800 26px/1 system-ui;cursor:pointer;padding:0 4px}
-label{display:block;font:500 14px "Futura PT",system-ui;margin:14px 0 5px}
+.box{width:100%;max-width:480px;background:var(--nz),#F7F3EA;border-radius:22px 22px 0 0;padding:16px 16px max(22px,env(safe-area-inset-bottom));max-height:94vh;overflow:auto;text-align:left}
+.bar{display:flex;justify-content:flex-end}
+.close{border:0;background:none;font:800 28px/1 system-ui;cursor:pointer;padding:0 4px}
+.big{position:relative;background:var(--nz),var(--bg);border-radius:20px;padding:30px 14px 14px;box-shadow:5px 6px 0 var(--ink)}
+.big .tape{width:84px;margin-left:-42px;top:16px;height:20px}
+.big .p{background:#fff;padding:10px;box-shadow:4px 5px 0 var(--ink)}
+.big img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;object-position:50% 40%}
+.big h3{margin:12px 2px 2px;font:800 20px/1.1 "Futura PT",system-ui}
+.sub{display:block;font:500 14px/1.3 "Futura PT",system-ui;opacity:.8;margin:0 2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 2px}
+.chips span{font:500 13px "Futura PT",system-ui;padding:4px 10px;border-radius:20px;border:1.5px solid var(--ink)}
+.lbl{display:block;font:500 14px "Futura PT",system-ui;margin:12px 2px 6px}
+.dots{display:flex;gap:10px;margin:0 2px}
+.dots button{width:32px;height:32px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
+.dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.sizes{display:flex;gap:6px;flex-wrap:wrap;margin:0 2px}
+.sizes button{border:1.5px solid var(--ink);background:#fff;border-radius:10px;min-width:46px;padding:8px 10px;font:800 15px "Futura PT",system-ui;cursor:pointer}
+.sizes button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
+.buy{display:flex;justify-content:space-between;align-items:center;margin:14px 2px 0;gap:10px}
+.price{font:800 26px "Futura PT",system-ui;white-space:nowrap}
+.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT",system-ui;padding:12px 20px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
+.btn:active{transform:translate(3px,4px);box-shadow:none}
+label.f{display:block;font:500 14px "Futura PT",system-ui;margin:14px 0 5px}
 input,textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px}
 textarea{min-height:70px;resize:vertical}
-.sizes{display:flex;gap:6px;flex-wrap:wrap}
-.sizes button{border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:8px 14px;cursor:pointer}
-.sizes button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
 .send{width:100%;margin-top:18px}
 .msg{font:500 15px "Futura PT",system-ui;margin-top:10px;min-height:1em}
 .done{font:800 22px/1.2 "Futura PT",system-ui;padding:24px 0 8px}
 </style></head>
 <body class="t-blue">
+<canvas id="snow"></canvas>
 <div class="wrap">
   <div class="top">
-    <a class="back" href="/" data-t="back">← BAREV, JANIK</a>
+    <button class="back" id="back"></button>
     <div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="hy">ՀՅ</button></div>
   </div>
-  <h1 data-t="title"></h1>
-  <p class="lead" data-t="lead"></p>
+  <h1 id="title"></h1>
+  <p class="lead" id="lead"></p>
   <div id="list"></div>
 </div>
 
 <div class="sheet" hidden>
-  <form class="box" novalidate>
-    <div class="head"><img alt=""><div><h3></h3><span class="sub"></span></div><button type="button" class="close" aria-label="Close">×</button></div>
-    <div class="fields">
-      <div class="size-wrap"><label data-t="size"></label><div class="sizes"></div></div>
-      <label for="o-name" data-t="name"></label><input id="o-name" name="name" autocomplete="name" maxlength="60">
-      <label for="o-phone" data-t="phone"></label><input id="o-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+374">
-      <label for="o-note" data-t="note"></label><textarea id="o-note" name="note" maxlength="300"></textarea>
+  <div class="box">
+    <div class="bar"><button type="button" class="close" aria-label="Close">×</button></div>
+    <div class="big"><div class="tape"></div><div class="p"><img alt="">
+      <h3 id="pt"></h3><span class="sub" id="ps"></span>
+      <div class="chips" id="pc"></div>
+      <div id="colorWrap"><span class="lbl" data-t="color"></span><div class="dots" id="dots"></div></div>
+      <div id="sizeWrap"><span class="lbl" data-t="size"></span><div class="sizes" id="sizes"></div></div>
+      <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
+    </div></div>
+    <form id="form" novalidate hidden>
+      <label class="f" for="o-name" data-t="name"></label><input id="o-name" name="name" autocomplete="name" maxlength="60">
+      <label class="f" for="o-phone" data-t="phone"></label><input id="o-phone" name="phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+374">
+      <label class="f" for="o-note" data-t="note"></label><textarea id="o-note" name="note" maxlength="300"></textarea>
       <button class="btn send" type="submit" data-t="send"></button>
       <div class="msg" role="status"></div>
-    </div>
+    </form>
     <div class="done" hidden data-t="done"></div>
-  </form>
+  </div>
 </div>
 
 <script>
 const T = {
-  back:["← BAREV, JANIK","← BAREV, JANIK","← BAREV, JANIK"],
+  home:["← BAREV, JANIK","← BAREV, JANIK","← BAREV, JANIK"],
+  toCat:["← Catalogue","← Каталог","← Կատալոգ"],
   title:["Catalogue","Каталог","Կատալոգ"],
-  lead:["T-shirts made in Yerevan.","Футболки, сделанные в Ереване.","Երևանում պատրաստված շապիկներ։"],
-  bright:["Bright series","Яркая серия","Վառ շարք"],
-  knit:["Knit series","Вязаная серия","Գործված շարք"],
-  tshirt:["T-shirt","Футболка","Շապիկ"],
-  blue:["blue","синяя","կապույտ"], green:["green","зелёная","կանաչ"], lilac:["lilac","сиреневая","յասամանագույն"],
+  lead:["Made in Yerevan.","Сделано в Ереване.","Պատրաստված է Երևանում։"],
+  tshirt:["T-shirts","Футболки","Շապիկներ"], longsleeve:["Long sleeves","Лонгсливы","Երկար թևքով շապիկներ"],
+  hoodie:["Hoodies","Толстовки","Հուդիներ"], tote:["Tote bags","Шоперы","Պայուսակներ"], postcard:["Postcards","Открытки","Բացիկներ"],
+  one_tshirt:["T-shirt","Футболка","Շապիկ"], one_longsleeve:["Long sleeve","Лонгслив","Երկար թևքով շապիկ"],
+  one_hoodie:["Hoodie","Толстовка","Հուդի"], one_tote:["Tote bag","Шопер","Պայուսակ"], one_postcard:["Postcard","Открытка","Բացիկ"],
+  soon:["soon","скоро","շուտով"], cols:["collections","коллекции","հավաքածու"], items:["items","вещей","իր"],
+  poster:["flat print","плоский принт","հարթ տպագիր"], sweater:["knit print","вязаный принт","գործված տպագիր"], yarn:["yarn letters","буквы из пряжи","մանվածքից տառեր"],
+  blue:["blue","синяя","կապույտ"], green:["green","зелёная","կանաչ"], lilac:["lilac","сиреневая","յասամանագույն"], pink:["pink","розовая","վարդագույն"], lime:["lime","лаймовая","լայմագույն"],
   chips:[["100% cotton","A3 print","Made in Yerevan","Free postcard"],
          ["100% хлопок","Принт А3","Сделано в Ереване","Открытка в подарок"],
          ["100% բամբակ","A3 տպագիր","Արված է Երևանում","Բացիկ նվեր"]],
+  color:["Colour","Цвет","Գույն"], size:["Size","Размер","Չափս"],
   order:["Order","Заказать","Պատվիրել"],
-  size:["Size","Размер","Չափս"],
   name:["Your name","Ваше имя","Ձեր անունը"],
   phone:["Phone or Telegram number","Телефон или номер в Telegram","Հեռախոս կամ Telegram համար"],
   note:["Comment (optional)","Комментарий (необязательно)","Մեկնաբանություն (պարտադիր չէ)"],
   send:["Send order","Отправить заказ","Ուղարկել պատվերը"],
   sending:["Sending…","Отправляем…","Ուղարկում ենք…"],
+  pickSize:["Please choose a size.","Выберите размер.","Ընտրեք չափսը։"],
   need:["Please enter your name and phone.","Укажите имя и телефон.","Նշեք անունը և հեռախոսը։"],
   fail:["Could not send. Please try again or call us.","Не получилось отправить. Попробуйте ещё раз или позвоните нам.","Չհաջողվեց ուղարկել։ Փորձեք նորից կամ զանգահարեք մեզ։"],
   done:["Thank you! Your order has been sent. We will contact you.","Спасибо! Заказ отправлен. Мы свяжемся с вами.","Շնորհակալություն։ Պատվերն ուղարկված է։ Մենք կկապվենք ձեզ հետ։"],
-  empty:["The catalogue is being filled. Come back soon!","Каталог заполняется. Загляните чуть позже!","Կատալոգը լրացվում է։ Այցելեք մի փոքր ուշ։"]
+  empty:["Nothing here yet. Come back soon!","Здесь пока пусто. Загляните чуть позже!","Այստեղ դեռ դատարկ է։ Այցելեք մի փոքր ուշ։"]
 };
+const CATS = ["tshirt","longsleeve","hoodie","tote","postcard"];
+const COLS = ["poster","sweater","yarn"];
+const COLNAME = {poster:"Poster", sweater:"Sweater", yarn:"Yarn"};
+const HEX = {blue:"#1433A2", green:"#067B35", lilac:"#BB84EF", pink:"#F4729E", lime:"#D9F813"};
+const TSIZES = ["XS","S","M","L","XL","2XL"];
 const LKEY = "barev.language", IDX = {en:0, ru:1, hy:2};
 let lang = "en"; try { lang = localStorage.getItem(LKEY) || "en"; } catch {}
 if (!(lang in IDX)) lang = "en";
 const t = k => T[k] ? T[k][IDX[lang]] : k;
-
 const q = new URLSearchParams(location.search).get("t");
 document.body.className = ["t-blue","t-lilac","t-green"].includes(q) ? q : ["t-blue","t-lilac","t-green"][Math.floor(Math.random()*3)];
-
-let items = [];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const price = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ֏";
-function sub(p) {
-  const parts = [];
-  parts.push(p.series || p.color ? t("tshirt") : p.name);
-  if (p.series) parts.push(t(p.series).toLowerCase());
-  const col = p.color ? t(p.color) : (p.colors || []).join(", ");
-  if (col) parts.push(col);
-  return parts.join(" · ");
+
+let items = [], current = null, size = "";
+function norm(p) {
+  const s = {bright:"poster", knit:"sweater"}[p.series] || p.series || "";
+  const cat = p.cat || (s || p.color ? "tshirt" : "");
+  const sizes = (p.sizes && p.sizes.length) ? p.sizes : (cat === "tshirt" ? TSIZES : []);
+  return {...p, series: s, cat, sizes};
 }
+const route = () => { const h = location.hash.replace(/^#\/?/, ""); return CATS.includes(h) ? h : ""; };
+const sheet = document.querySelector(".sheet"), form = document.getElementById("form"), msg = form.querySelector(".msg");
+
 function render() {
   document.documentElement.lang = lang;
   for (const el of document.querySelectorAll("[data-t]")) el.textContent = t(el.dataset.t);
   for (const b of document.querySelectorAll("[data-lang]")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
-  const list = document.getElementById("list");
-  if (!items.length) { list.innerHTML = `<p class="empty">${esc(t("empty"))}</p>`; return; }
-  const groups = [["bright", items.filter(p => p.series === "bright")], ["knit", items.filter(p => p.series === "knit")],
-                  ["", items.filter(p => p.series !== "bright" && p.series !== "knit")]];
-  list.innerHTML = groups.filter(g => g[1].length).map(([key, ps]) =>
-    (key ? `<h2>${esc(t(key))}</h2>` : "") + `<div class="grid">` + ps.map(p => `
-      <div class="card"><div class="tape"></div><div class="pol">
-        <img src="/products/${esc(p.id)}.jpg" alt="${esc(sub(p))}" loading="lazy">
-        <div class="txt"><h3>BAREV, JANIK</h3><span class="sub">${esc(sub(p))}</span>
-          <div class="chips">${(p.chips === false ? [] : T.chips[IDX[lang]]).map(c => `<span>${esc(c)}</span>`).join("")}${p.note ? `<span>${esc(p.note)}</span>` : ""}</div>
-          <div class="row"><span class="price">${price(p.price)}</span><button class="btn" data-id="${esc(p.id)}">${esc(t("order"))}</button></div>
-        </div></div></div>`).join("") + `</div>`).join("");
-  for (const b of list.querySelectorAll(".btn[data-id]")) b.onclick = () => openOrder(b.dataset.id);
+  const cat = route(), list = document.getElementById("list"), back = document.getElementById("back");
+  document.getElementById("lead").textContent = t("lead");
+  if (!cat) {
+    back.textContent = t("home"); back.onclick = () => { location.href = "/"; };
+    document.getElementById("title").textContent = t("title");
+    list.innerHTML = `<div class="cats">` + CATS.map(c => {
+      const ps = items.filter(p => p.cat === c), cover = ps[0];
+      const ncol = new Set(ps.map(p => p.series).filter(Boolean)).size;
+      const info = !ps.length ? t("soon") : ncol > 1 ? `${ncol} ${t("cols")}` : `${ps.length} ${t("items")}`;
+      return `<button class="tile" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
+    }).join("") + `</div>`;
+    for (const b of list.querySelectorAll(".tile:not([disabled])")) b.onclick = () => { location.hash = "/" + b.dataset.cat; };
+  } else {
+    back.textContent = t("toCat"); back.onclick = () => { location.hash = ""; };
+    document.getElementById("title").textContent = t(cat);
+    const ps = items.filter(p => p.cat === cat);
+    if (!ps.length) { list.innerHTML = `<p class="empty">${esc(t("empty"))}</p>`; }
+    else {
+      const groups = COLS.map(c => [c, ps.filter(p => p.series === c)]).concat([["", ps.filter(p => !COLS.includes(p.series))]]).filter(g => g[1].length);
+      list.innerHTML = groups.map(([c, g]) => (c ? `<div class="sec"><b>${COLNAME[c]}</b><span>${esc(t(c))}</span></div>` : "") +
+        `<div class="row">` + g.map(p => `<button class="mini" data-id="${esc(p.id)}"><div class="tape"></div><div class="p"><img src="/products/${esc(p.id)}.jpg" alt="" loading="lazy"><b>${esc(p.color ? t(p.color) : p.name)}</b><em>${price(p.price)}</em></div></button>`).join("") + `</div>`).join("");
+      for (const b of list.querySelectorAll(".mini")) b.onclick = () => openItem(b.dataset.id);
+    }
+  }
+  if (current && !sheet.hidden) fillItem();
 }
-for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => {
-  lang = b.dataset.lang; try { localStorage.setItem(LKEY, lang); } catch {}
-  render();
-};
+window.addEventListener("hashchange", () => { sheet.hidden = true; render(); window.scrollTo(0, 0); });
+for (const b of document.querySelectorAll("[data-lang]")) b.onclick = () => { lang = b.dataset.lang; try { localStorage.setItem(LKEY, lang); } catch {} render(); };
 
-const sheet = document.querySelector(".sheet"), form = sheet.querySelector("form"), msg = form.querySelector(".msg");
-let current = null, size = "";
-function openOrder(id) {
-  current = items.find(p => p.id === id); if (!current) return;
-  size = "";
-  form.querySelector(".head img").src = `/products/${current.id}.jpg`;
-  form.querySelector(".head h3").textContent = price(current.price);
-  form.querySelector(".head .sub").textContent = sub(current);
-  const sizes = current.sizes || [];
-  form.querySelector(".size-wrap").hidden = !sizes.length;
-  const box = form.querySelector(".sizes");
-  box.innerHTML = sizes.map(s => `<button type="button" aria-pressed="false">${esc(s)}</button>`).join("");
-  for (const b of box.querySelectorAll("button")) b.onclick = () => {
-    size = b.textContent; for (const x of box.querySelectorAll("button")) x.setAttribute("aria-pressed", String(x === b));
-  };
-  form.querySelector(".fields").hidden = false; form.querySelector(".done").hidden = true; msg.textContent = "";
-  sheet.hidden = false;
+function sub(p) { return [p.cat ? t("one_" + p.cat) : p.name, p.series ? COLNAME[p.series] + " · " + t(p.series) : "", p.color ? t(p.color) : ""].filter(Boolean).join(" · "); }
+function fillItem() {
+  const p = current;
+  sheet.querySelector(".big img").src = `/products/${p.id}.jpg`;
+  document.getElementById("pt").textContent = "BAREV, JANIK";
+  document.getElementById("ps").textContent = sub(p);
+  document.getElementById("pc").innerHTML = (p.cat === "tshirt" ? T.chips[IDX[lang]] : []).concat(p.note ? [p.note] : []).map(c => `<span>${esc(c)}</span>`).join("");
+  document.getElementById("pp").textContent = price(p.price);
+  const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
+  document.getElementById("colorWrap").hidden = sibs.length < 2;
+  const dots = document.getElementById("dots");
+  dots.innerHTML = sibs.map(x => `<button type="button" data-id="${esc(x.id)}" aria-label="${esc(t(x.color))}" aria-pressed="${x.id === p.id}" style="background:${HEX[x.color] || "#ccc"}"></button>`).join("");
+  for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); fillItem(); };
+  document.getElementById("sizeWrap").hidden = !p.sizes.length;
+  const sz = document.getElementById("sizes");
+  sz.innerHTML = p.sizes.map(s => `<button type="button" aria-pressed="${s === size}">${esc(s)}</button>`).join("");
+  for (const b of sz.querySelectorAll("button")) b.onclick = () => { size = b.textContent; msg.textContent = ""; fillItem(); };
 }
-form.querySelector(".close").onclick = () => sheet.hidden = true;
+function openItem(id) {
+  current = items.find(p => p.id === id); if (!current) return;
+  size = ""; form.hidden = true; sheet.querySelector(".done").hidden = true; msg.textContent = "";
+  document.getElementById("toForm").hidden = false;
+  fillItem(); sheet.hidden = false; sheet.querySelector(".box").scrollTop = 0;
+}
+document.getElementById("toForm").onclick = () => {
+  form.hidden = false;
+  if (current.sizes.length && !size) { msg.textContent = t("pickSize"); }
+  else { msg.textContent = ""; document.getElementById("toForm").hidden = true; }
+  setTimeout(() => form.scrollIntoView({behavior: "smooth", block: "start"}), 50);
+};
+sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
 sheet.onclick = e => { if (e.target === sheet) sheet.hidden = true; };
 form.onsubmit = async e => {
   e.preventDefault();
+  if (current.sizes.length && !size) { msg.textContent = t("pickSize"); return; }
   const name = form.name.value.trim(), phone = form.phone.value.trim();
   if (!name || (phone.match(/\d/g) || []).length < 6) { msg.textContent = t("need"); return; }
   const send = form.querySelector(".send"); send.disabled = true; msg.textContent = t("sending");
   try {
     const r = await fetch("/api/order", {method:"POST", headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({id: current.id, name, phone, size, note: form.note.value.trim(), lang,
-                            color: current.color ? T[current.color][1] : ""})});
+      body: JSON.stringify({id: current.id, name, phone, size, note: form.note.value.trim(), lang, color: current.color ? T[current.color][1] : ""})});
     const d = await r.json().catch(() => ({}));
     if (!d.ok) throw 0;
-    form.querySelector(".fields").hidden = true; form.querySelector(".done").hidden = false;
+    form.hidden = true; sheet.querySelector(".done").hidden = false; document.getElementById("toForm").hidden = true;
   } catch { msg.textContent = t("fail"); }
   send.disabled = false;
 };
 
+(() => {
+  const c = document.getElementById("snow"), g = c.getContext("2d");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  let W, H; const F = [];
+  const fit = () => { const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; c.width = W * d; c.height = H * d; c.style.width = W + "px"; c.style.height = H + "px"; g.setTransform(d, 0, 0, d, 0, 0); };
+  fit(); addEventListener("resize", fit);
+  const n = Math.round(Math.min(70, W * H / 12000));
+  for (let i = 0; i < n; i++) F.push({x: Math.random() * W, y: Math.random() * H, r: 1.5 + Math.random() * 3, s: .3 + Math.random() * .7, p: Math.random() * 6});
+  const tick = () => {
+    g.clearRect(0, 0, W, H);
+    for (const f of F) {
+      f.y += f.s; f.p += .01; f.x += Math.sin(f.p) * .4;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fillStyle = "rgba(255,255,255,.95)"; g.fill();
+      g.lineWidth = .8; g.strokeStyle = "rgba(10,26,85,.18)"; g.stroke();
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+})();
+
 render();
-fetch("/api/products").then(r => r.json()).then(d => { items = Array.isArray(d) ? d : []; render(); }).catch(() => render());
+fetch("/api/products").then(r => r.json()).then(d => { items = (Array.isArray(d) ? d : []).map(norm); render(); }).catch(() => render());
 </script>
 </body></html>
