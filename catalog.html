@@ -81,6 +81,7 @@ label.f{display:block;font:500 14px "Futura PT",system-ui;margin:16px 0 5px}
 input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px}
 .send{width:100%;margin-top:20px}
 .msg{font:500 15px "Futura PT",system-ui;margin-top:10px;min-height:1em}
+.credit{margin-top:36px;font:500 11px/1 "Futura PT",system-ui;letter-spacing:.04em;opacity:.5;text-align:left}
 .done{font:800 22px/1.25 "Futura PT",system-ui;padding:30px 2px 8px}
 </style></head>
 <body class="t-blue">
@@ -93,6 +94,7 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;b
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
   <div id="list"></div>
+  <div class="credit" data-t="credit"></div>
 </div>
 
 <div class="sheet" hidden>
@@ -150,6 +152,7 @@ const T = {
   need:["Please enter your name and phone.","Укажите имя и телефон.","Նշեք անունը և հեռախոսը։"],
   fail:["Could not send. Please try again or call us.","Не получилось отправить. Попробуйте ещё раз или позвоните нам.","Չհաջողվեց ուղարկել։ Փորձեք նորից կամ զանգահարեք մեզ։"],
   done:["Thank you! Your order has been sent. We will contact you.","Спасибо! Заказ отправлен. Мы свяжемся с вами.","Շնորհակալություն։ Պատվերն ուղարկված է։ Մենք կկապվենք ձեզ հետ։"],
+  credit:["Site by Anasu Studio","Сайт сделан в Anasu Studio","Կայքը՝ Anasu Studio"],
   empty:["Nothing here yet. Come back soon!","Здесь пока пусто. Загляните чуть позже!","Այստեղ դեռ դատարկ է։ Այցելեք մի փոքր ուշ։"]
 };
 const CATS = ["tshirt","longsleeve","hoodie","tote","postcard"];
