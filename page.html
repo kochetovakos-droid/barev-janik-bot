@@ -197,6 +197,8 @@
   @media(prefers-reduced-motion:reduce){.music-art{animation:none}}
   @media(max-height:600px){.music-art{width:150px;height:150px;margin:18px auto}}
 
+  .credit{position:absolute;left:clamp(14px,5.5vw,24px);right:0;bottom:max(3px,env(safe-area-inset-bottom,0px));z-index:30;pointer-events:none;
+    text-align:left;font:500 10px/1 "Futura PT",sans-serif;letter-spacing:.04em;color:var(--ink);opacity:.5}
 </style>
 </head>
 <body>
@@ -291,10 +293,11 @@
       <a class="go" href="/tree" data-game="tree" data-copy="Dress the tree →">Dress the tree →</a>
       <p class="prize-limit" data-copy="One phone number and Telegram account - one paper postcard across both games. You can keep playing as much as you like.">One phone number and Telegram account - one paper postcard across both games. You can keep playing as much as you like.</p>
     </div>
+    <div class="credit" data-copy="Site by Anasu Studio">Site by Anasu Studio</div>
   </div>
 </template>
 
-<script src="/ui-language.js?v=style3"></script>
+<script src="/ui-language.js?v=credit1"></script>
 <script>
 const THEMES = [["t-blue","Blue + lime","plain_blue"],["t-lilac","Lilac + lime","plain_lilac"],["t-green","Green + pink","plain_green"]];
 const PHONE = "+37477881576";
