@@ -219,7 +219,7 @@ function fillItem() {
   const p = current;
   document.getElementById("pimg").src = `/products/${p.id}.jpg`;
   document.getElementById("ps").textContent = title(p);
-  const chips = (p.cat === "tshirt" ? T.chips[IDX[lang]] : []).concat(p.note ? [p.note] : []);
+  const base = T.chips[IDX[lang]], chips = (p.cat === "tshirt" ? base : [base[2], base[3]]).concat(p.note ? [p.note] : []);
   document.getElementById("pc").textContent = [desc(p)].concat(chips).filter(Boolean).join(" · ");
   document.getElementById("pp").textContent = price(p.price);
   const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
