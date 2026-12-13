@@ -13,6 +13,7 @@ ALIASES = {"bright": "poster", "knit": "sweater"}
 CATS = {"tshirt": "Футболка", "longsleeve": "Лонгслив", "hoodie": "Толстовка", "tote": "Шопер", "postcard": "Открытка"}
 COLORS = {"blue": "синяя", "green": "зелёная", "lilac": "сиреневая", "pink": "розовая", "lime": "лаймовая"}
 TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL"]
+PRICES = {"tshirt": 12000, "longsleeve": 14000, "hoodie": 16000}
 HELP = ("Формат подписи к фото:\nНазвание | цена | размеры через запятую | цвета через запятую | примечание\n"
         "Например: Hoodie | 15000 | S,M,L | Blue,Lilac | Notebook as a gift\nПустые поля можно пропустить.\n\n"
         "Каталог: вид коллекция цвет | цена | размеры\n"
@@ -20,7 +21,8 @@ HELP = ("Формат подписи к фото:\nНазвание | цена |
         "Виды: tshirt, longsleeve, hoodie, tote, postcard\n"
         "Коллекции: poster, sweater, yarn\n"
         "Цвета: blue, green, lilac, pink, lime\n"
-        "Футболкам размеры XS-2XL ставятся сами.")
+        "Футболкам размеры XS-2XL ставятся сами.\n"
+        "Цены ставятся сами: футболка 12000, лонгслив 14000, толстовка 16000.")
 
 
 class Catalog:
@@ -29,7 +31,12 @@ class Catalog:
         self.db = data / "products.json"; self.bot = bot; self.admin_chats = admin_chats
 
     def load(self):
-        return json.loads(self.db.read_text()) if self.db.exists() else []
+        items = json.loads(self.db.read_text()) if self.db.exists() else []
+        for p in items:
+            cat = p.get("cat") or ("tshirt" if p.get("series") or p.get("color") else "")
+            if cat in PRICES:
+                p["price"] = PRICES[cat]
+        return items
 
     def save(self, items):
         self.db.write_text(json.dumps(items, ensure_ascii=False))
@@ -38,6 +45,12 @@ class Catalog:
     def parse(caption):
         parts = [x.strip() for x in caption.split("|")]
         price = parts[1].replace(" ", "") if len(parts) > 1 else ""
+        first = [ALIASES.get(w, w) for w in parts[0].lower().split()]
+        known = next((w for w in first if w in PRICES), "")
+        if not known and not any(w in CATS for w in first) and any(w in SERIES or w in COLORS for w in first):
+            known = "tshirt"
+        if known:
+            price = str(PRICES[known])
         if not parts[0] or not price.isdigit():
             return None
         split = lambda i: [x.strip() for x in parts[i].split(",") if x.strip()] if len(parts) > i else []
