@@ -302,7 +302,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const price = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ֏";
 
 let items = [], current = null, size = "", side = 0;
-const IV = "2";
+const IV = "3";
 function norm(p) {
   const s = {bright:"poster", knit:"sweater"}[p.series] || p.series || "";
   const cat = p.cat || (s || p.color ? "tshirt" : "");
@@ -436,7 +436,6 @@ pimgEl.addEventListener("load", fitPhoto);
 pimgEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
 pimgEl.addEventListener("touchend", e => { if (tx !== null && Math.abs(e.changedTouches[0].clientX - tx) > 40) flip(); tx = null; });
 back2.onclick = () => showStep(1);
-const IV2 = "3";
 sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
 form.onsubmit = async e => {
   e.preventDefault();
