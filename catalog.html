@@ -222,6 +222,10 @@ select#g-country{width:100%;-webkit-appearance:none;appearance:none;border:2px s
 .btn.dark::before{background:var(--nz),#1433A2}
 .psmall{font:400 12px/1.3 "Futura PT","Noto Sans Armenian",system-ui;opacity:.75;margin-top:16px}
 .done{white-space:pre-line}
+.soonnote{position:relative;isolation:isolate;margin:26px 0 8px;padding:14px 16px 16px;color:var(--ink)}
+.soonnote::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;filter:url(#rough);background:var(--nz),#F4729E;box-shadow:5px 6px 0 #0A1A55}
+.soonnote b{display:block;font:800 19px/1.2 "Futura PT","Noto Sans Armenian",system-ui;margin-bottom:4px}
+.soonnote span{font:400 15px/1.35 "Futura PT","Noto Sans Armenian",system-ui}
 .tright{display:flex;align-items:center;gap:8px}
 .record-toggle{position:relative;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#151515;display:grid;place-items:center;cursor:pointer}
 .record-disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 15deg,transparent 0 14%,#fff3 19%,transparent 23% 64%,#fff2 70%,transparent 75%),repeating-radial-gradient(circle,#252525 0 1px,#111 1px 3px)}
@@ -345,6 +349,8 @@ const T = {
   fail:["Could not send. Please try again or call us.","Не получилось отправить. Попробуйте ещё раз или позвоните нам.","Չհաջողվեց ուղարկել։ Փորձեք նորից կամ զանգահարեք մեզ։"],
   done:["Thank you! Your order has been sent. We will contact you.","Спасибо! Заказ отправлен. Мы свяжемся с вами.","Շնորհակալություն։ Պատվերն ուղարկված է։ Մենք կկապվենք ձեզ հետ։"],
   credit:["Site by Anasu Studio","Сайт сделан в Anasu Studio","Կայքը՝ Anasu Studio"],
+  moreT:["Hoodies and long sleeves are in stock","Худи и лонгсливы уже в наличии","Հուդիները և երկար թևքով շապիկները առկա են"],
+  moreS:["We're still adding them to the catalog. Message us and we'll show you what we have.","Каталог пока дополняется. Напишите нам, и мы покажем, что есть.","Կատալոգը դեռ համալրվում է։ Գրեք մեզ, և ցույց կտանք, թե ինչ կա։"],
   orderNo:["Order", "Номер заказа", "Պատվերի համարը"],
   pKick:["A gift from Yerevan", "Подарок из Еревана", "Նվեր Երևանից"],
   pH1:["A postcard from Yerevan, straight into the hands of someone you love", "Открытка из Еревана прямо в руки тем, кого любите", "Բացիկ Երևանից՝ ուղիղ սիրելիների ձեռքը"],
@@ -421,13 +427,13 @@ function render() {
   if (!cat) {
     back.textContent = t("home"); back.onclick = () => { location.href = "/?view=menu"; };
     document.getElementById("title").textContent = t("title");
-    list.innerHTML = `<div class="cats">` + CATS.map(c => {
+    list.innerHTML = `<div class="cats">` + CATS.filter(c => items.some(p => p.cat === c)).map(c => {
       const ps = items.filter(p => p.cat === c), cover = ps[0];
       const ncol = new Set(ps.map(p => p.series).filter(Boolean)).size;
       const pl = (n, f) => { const L = {en: n === 1 ? f[0] : f[1], ru: n % 10 === 1 && n % 100 !== 11 ? f[2] : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? f[3] : f[4], hy: f[5]}; return n + " " + (L[lang] || f[1]); };
       const info = !ps.length ? t("soon") : ncol > 1 ? pl(ncol, ["collection", "collections", "коллекция", "коллекции", "коллекций", "հավաքածու"]) : pl(ps.length, ["item", "items", "вещь", "вещи", "вещей", "իր"]);
       return `<button class="tile${c === "postcard" ? " pc" : ""}" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg?v=${IV}" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
-    }).join("") + `</div>`;
+    }).join("") + `</div>` + (items.length ? `<div class="soonnote"><b>${esc(t("moreT"))}</b><span>${esc(t("moreS"))}</span></div>` : "");
     for (const b of list.querySelectorAll(".tile:not([disabled])")) b.onclick = () => { location.hash = "/" + b.dataset.cat; };
   } else {
     back.textContent = t("toCat"); back.onclick = () => { location.hash = ""; };
