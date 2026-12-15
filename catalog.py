@@ -137,6 +137,20 @@ class Catalog:
             return web.Response(status=404)
         return web.FileResponse(f, headers={"Cache-Control": "public, max-age=3600"}) if f.exists() else web.Response(status=404)
 
+    def next_no(self, kind, info):
+        f = self.dir.parent / "order_counter"
+        try:
+            n = int(f.read_text()) + 1
+        except Exception:
+            n = 1
+        f.write_text(str(n)); no = f"BJ-{n:04d}"
+        try:
+            with open(self.dir.parent / "orders.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"no": no, "kind": kind, "time": int(__import__("time").time()), **info}, ensure_ascii=False) + "\n")
+        except Exception:
+            pass
+        return no
+
     async def order(self, req):
         try:
             d = await req.json()
@@ -149,7 +163,8 @@ class Catalog:
         gift = d.get("gift") if isinstance(d.get("gift"), dict) else None
         if gift and p.get("cat") == "postcard":
             return await self.gift_order(p, name, phone, gift, d)
-        text = (f"🛍 Новый заказ\n{p['name']} · {p['price']} AMD\nЦвет: {str(d.get('color') or '-')[:30]}\n"
+        no = self.next_no("order", {"id": p["id"], "name": name, "phone": phone, "size": str(d.get("size") or "")[:10]})
+        text = (f"🛍 Новый заказ № {no}\n{p['name']} · {p['price']} AMD\nЦвет: {str(d.get('color') or '-')[:30]}\n"
                 f"Размер: {str(d.get('size') or '-')[:10]}\nИмя: {name}\nТелефон: {phone}\n"
                 f"Комментарий: {str(d.get('note') or '-')[:300]}\n"
                 f"Язык страницы: {str(d.get('lang') or '-')[:5]}")
@@ -159,7 +174,7 @@ class Catalog:
                 await self.bot.send_photo(cid, FSInputFile(self.dir / f"{p['id']}.jpg"), caption=text); sent += 1
             except Exception:
                 pass
-        return web.json_response({"ok": sent > 0})
+        return web.json_response({"ok": sent > 0, "no": no})
 
     async def gift_order(self, p, name, phone, g, d):
         f = lambda k, n=80: str(g.get(k) or "").strip()[:n]
@@ -181,11 +196,12 @@ class Catalog:
         addr = "\n".join(x for x in [f"{f('first')} {f('last')}", f"{f('street')}" + (f", apt {f('apt')}" if f('apt') else ""),
                                        f"{f('zip')} {f('city')}" + (f", {f('region')}" if f('region') else ""), f("country"),
                                        (f"tel {f('rphone')}" if f("rphone") else "")] if x.strip())
-        text = (f"🎁 Открытка в подарок · {GIFT_PRICE} AMD\n{p['name']}\n\nКому:\n{addr}\n\n"
+        no = self.next_no("gift", {"id": p["id"], "name": name, "phone": phone, "to": addr, "mode": mode, "text": note})
+        text = (f"🎁 Барев в подарок № {no} · {GIFT_PRICE} AMD\n{p['name']}\n\nКому:\n{addr}\n\n"
                 f"Подпись: {'фото почерка покупателя (ниже)' if mode == 'photo' else 'пишем от руки сами'}\n"
                 + (f"Текст: {note}\n" if note else "") +
                 f"\nЗаказчик: {name}, {phone}\nЯзык страницы: {str(d.get('lang') or '-')[:5]}\n"
-                f"Отправить в течение 2 рабочих дней. Оплата: уточнить с заказчиком.")
+                f"Отправить в течение 2 рабочих дней, клиенту фото с почты. Чек хранить под № {no}. Оплата: уточнить с заказчиком.")
         sent = 0
         for cid in self.admin_chats():
             try:
@@ -194,7 +210,7 @@ class Catalog:
                     await self.bot.send_photo(cid, BufferedInputFile(photo.getvalue(), "handwriting.jpg"), caption="Почерк для открытки")
             except Exception:
                 pass
-        return web.json_response({"ok": sent > 0})
+        return web.json_response({"ok": sent > 0, "no": no})
 
     def routes(self, app):
         app.router.add_get("/api/products", self.api)
