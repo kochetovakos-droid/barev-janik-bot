@@ -1,13 +1,13 @@
 """Catalog + orders module. Products are added by an admin from Telegram:
 photo with caption  Name | price | sizes, comma | colors, comma | note
 Orders from the page/Mini App go to every admin chat."""
-import base64, io, json, re, urllib.request, uuid
+import io, json, urllib.request, uuid
 from pathlib import Path
 
 import qrcode
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from aiohttp import web
-from aiogram.types import BufferedInputFile, FSInputFile, Message
+from aiogram.types import FSInputFile, Message
 
 SERIES = {"poster": "коллекция Poster", "sweater": "коллекция Sweater", "yarn": "коллекция Yarn"}
 ALIASES = {"bright": "poster", "knit": "sweater"}
@@ -15,7 +15,6 @@ CATS = {"tshirt": "Футболка", "longsleeve": "Лонгслив", "hoodie"
 COLORS = {"blue": "синяя", "green": "зелёная", "lilac": "сиреневая", "pink": "розовая", "lime": "лаймовая"}
 TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL"]
 PRICES = {"tshirt": 12000, "longsleeve": 14000, "hoodie": 16000, "postcard": 1000}
-GIFT_PRICE = 3000  # postcard sent by us anywhere in the world, stamp and handwriting included
 HERE = Path(__file__).parent
 SITE = "https://barev-janik.up.railway.app"
 HELP = ("Формат подписи к фото:\nНазвание | цена | размеры через запятую | цвета через запятую | примечание\n"
@@ -160,9 +159,6 @@ class Catalog:
         name = str(d.get("name", "")).strip()[:60]; phone = str(d.get("phone", "")).strip()[:30]
         if not p or not name or sum(c.isdigit() for c in phone) < 6:
             return web.json_response({"ok": False}, status=400)
-        gift = d.get("gift") if isinstance(d.get("gift"), dict) else None
-        if gift and p.get("cat") == "postcard":
-            return await self.gift_order(p, name, phone, gift, d)
         no = self.next_no("order", {"id": p["id"], "name": name, "phone": phone, "size": str(d.get("size") or "")[:10]})
         text = (f"🛍 Новый заказ № {no}\n{p['name']} · {p['price']} AMD\nЦвет: {str(d.get('color') or '-')[:30]}\n"
                 f"Размер: {str(d.get('size') or '-')[:10]}\nИмя: {name}\nТелефон: {phone}\n"
@@ -172,42 +168,6 @@ class Catalog:
         for cid in self.admin_chats():
             try:
                 await self.bot.send_photo(cid, FSInputFile(self.dir / f"{p['id']}.jpg"), caption=text); sent += 1
-            except Exception:
-                pass
-        return web.json_response({"ok": sent > 0, "no": no})
-
-    async def gift_order(self, p, name, phone, g, d):
-        f = lambda k, n=80: str(g.get(k) or "").strip()[:n]
-        need = ["first", "last", "country", "city", "street", "zip"]
-        latin = re.compile(r"^[\x20-\x7E]*$")
-        if any(not f(k) for k in need) or not all(latin.match(f(k)) for k in need + ["region", "apt", "rphone"]):
-            return web.json_response({"ok": False}, status=400)
-        mode = "photo" if g.get("mode") == "photo" else "write"
-        note = f("text", 300)
-        photo = None
-        if mode == "photo":
-            try:
-                raw = base64.b64decode(str(g.get("photo") or "").split(",")[-1])
-                im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1600, 1600)); photo = io.BytesIO(); im.save(photo, "JPEG", quality=88)
-            except Exception:
-                return web.json_response({"ok": False}, status=400)
-        elif not note:
-            return web.json_response({"ok": False}, status=400)
-        addr = "\n".join(x for x in [f"{f('first')} {f('last')}", f"{f('street')}" + (f", apt {f('apt')}" if f('apt') else ""),
-                                       f"{f('zip')} {f('city')}" + (f", {f('region')}" if f('region') else ""), f("country"),
-                                       (f"tel {f('rphone')}" if f("rphone") else "")] if x.strip())
-        no = self.next_no("gift", {"id": p["id"], "name": name, "phone": phone, "to": addr, "mode": mode, "text": note})
-        text = (f"🎁 Барев в подарок № {no} · {GIFT_PRICE} AMD\n{p['name']}\n\nКому:\n{addr}\n\n"
-                f"Подпись: {'фото почерка покупателя (ниже)' if mode == 'photo' else 'пишем от руки сами'}\n"
-                + (f"Текст: {note}\n" if note else "") +
-                f"\nЗаказчик: {name}, {phone}\nЯзык страницы: {str(d.get('lang') or '-')[:5]}\n"
-                f"Отправить в течение 2 рабочих дней, клиенту фото с почты. Чек хранить под № {no}. Оплата: уточнить с заказчиком.")
-        sent = 0
-        for cid in self.admin_chats():
-            try:
-                await self.bot.send_photo(cid, FSInputFile(self.dir / f"{p['id']}.jpg"), caption=text[:1024]); sent += 1
-                if photo:
-                    await self.bot.send_photo(cid, BufferedInputFile(photo.getvalue(), "handwriting.jpg"), caption="Почерк для открытки")
             except Exception:
                 pass
         return web.json_response({"ok": sent > 0, "no": no})
