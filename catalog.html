@@ -58,7 +58,7 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:
 .mini .p::before{width:52px;height:17px;margin-left:-26px;top:-9px}
 .ph .p::before{width:84px;height:24px;margin-left:-42px;top:-12px}
 .mini2 .p::before{display:none}
-.pc .p::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.1)),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),var(--nz),#EDEBE4;opacity:.8}
+.pc .p::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.1)),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),var(--nz),#D9F813;opacity:.86}
 .big.pc>.tape{display:none}
 .big.pc .t2{display:block;top:-8px}
 .mini.pc .tape{top:16px}
@@ -150,6 +150,10 @@ input{color:var(--ink)}
 .tile:not(.pc),.mini:not(.pc),.big:not(.pc),.mini2:not(.pc){position:relative;isolation:isolate;background:transparent!important;box-shadow:none!important}
 .tile:not(.pc)::before,.mini:not(.pc)::before,.big:not(.pc)::before,.mini2:not(.pc)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;filter:url(#rough);background:var(--nz),var(--bg);box-shadow:5px 6px 0 var(--ink)}
 .p{filter:url(#edge)}
+.pc .p{filter:none}
+.mini.pc,.tile.pc,.big.pc{position:relative;isolation:isolate}
+.mini.pc::before,.tile.pc::before,.big.pc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:5px 6px 0 #0A1A55}
+.mini.pc,.tile.pc,.big.pc,.big.pc .info,.big.pc h3,.big.pc .desc,.mini.pc b,.mini.pc em,.tile.pc b,.tile.pc i{color:#0A1A55!important}
 .btn.pink::before{background:var(--nz),#F4729E}
 .btn.chk::before{background:repeating-conic-gradient(#1433A2 0 25%,#F7F3EA 0 50%) 0 0/16px 16px}
 .btn.chk{color:#1433A2!important}
