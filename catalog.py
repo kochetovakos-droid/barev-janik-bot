@@ -1,13 +1,13 @@
 """Catalog + orders module. Products are added by an admin from Telegram:
 photo with caption  Name | price | sizes, comma | colors, comma | note
 Orders from the page/Mini App go to every admin chat."""
-import io, json, uuid
+import base64, io, json, re, urllib.request, uuid
 from pathlib import Path
 
 import qrcode
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
 from aiohttp import web
-from aiogram.types import FSInputFile, Message
+from aiogram.types import BufferedInputFile, FSInputFile, Message
 
 SERIES = {"poster": "коллекция Poster", "sweater": "коллекция Sweater", "yarn": "коллекция Yarn"}
 ALIASES = {"bright": "poster", "knit": "sweater"}
@@ -15,6 +15,7 @@ CATS = {"tshirt": "Футболка", "longsleeve": "Лонгслив", "hoodie"
 COLORS = {"blue": "синяя", "green": "зелёная", "lilac": "сиреневая", "pink": "розовая", "lime": "лаймовая"}
 TSHIRT_SIZES = ["XS", "S", "M", "L", "XL", "2XL"]
 PRICES = {"tshirt": 12000, "longsleeve": 14000, "hoodie": 16000, "postcard": 1000}
+GIFT_PRICE = 3000  # postcard sent by us anywhere in the world, stamp and handwriting included
 HERE = Path(__file__).parent
 SITE = "https://barev-janik.up.railway.app"
 HELP = ("Формат подписи к фото:\nНазвание | цена | размеры через запятую | цвета через запятую | примечание\n"
@@ -36,23 +37,25 @@ class Catalog:
 
     def seed(self):
         """Postcards Poster (blue, green, lilac): drawn here once, front + back, so they need no upload."""
-        mark = self.dir / ".seeded_postcards2"
+        mark = self.dir / ".seeded_postcards3"
         if mark.exists():
             return
         first = not (self.dir / ".seeded_postcards").exists()
+        hand = hand_font(self.dir.parent)
         items = self.load(); have = {p["id"] for p in items}
         for color, (bg, acc) in SEED_COLORS.items():
             pid = "pc" + color
             if pid in have or not first:
                 if pid in have:  # redraw: the card itself, no background
                     card_jpg(front_card(bg, acc), self.dir / f"{pid}.jpg")
-                    card_jpg(back_card(bg, acc, color), self.dir / f"{pid}_2.jpg")
+                    card_jpg(handwrite(back_card(bg, acc, color), hand), self.dir / f"{pid}_2.jpg")
                 continue
             card_jpg(front_card(bg, acc), self.dir / f"{pid}.jpg")
-            card_jpg(back_card(bg, acc, color), self.dir / f"{pid}_2.jpg")
+            card_jpg(handwrite(back_card(bg, acc, color), hand), self.dir / f"{pid}_2.jpg")
             items.append({"id": pid, "name": f"Открытка, коллекция Poster, {COLORS[color]}", "price": PRICES["postcard"],
                           "sizes": [], "colors": [], "note": "", "cat": "postcard", "series": "poster", "color": color, "photos": 2})
         self.save(items); mark.write_text("1"); (self.dir / ".seeded_postcards").write_text("1")
+        (self.dir / ".seeded_postcards2").write_text("1")
 
     def load(self):
         items = json.loads(self.db.read_text()) if self.db.exists() else []
@@ -143,6 +146,9 @@ class Catalog:
         name = str(d.get("name", "")).strip()[:60]; phone = str(d.get("phone", "")).strip()[:30]
         if not p or not name or sum(c.isdigit() for c in phone) < 6:
             return web.json_response({"ok": False}, status=400)
+        gift = d.get("gift") if isinstance(d.get("gift"), dict) else None
+        if gift and p.get("cat") == "postcard":
+            return await self.gift_order(p, name, phone, gift, d)
         text = (f"🛍 Новый заказ\n{p['name']} · {p['price']} AMD\nЦвет: {str(d.get('color') or '-')[:30]}\n"
                 f"Размер: {str(d.get('size') or '-')[:10]}\nИмя: {name}\nТелефон: {phone}\n"
                 f"Комментарий: {str(d.get('note') or '-')[:300]}\n"
@@ -151,6 +157,41 @@ class Catalog:
         for cid in self.admin_chats():
             try:
                 await self.bot.send_photo(cid, FSInputFile(self.dir / f"{p['id']}.jpg"), caption=text); sent += 1
+            except Exception:
+                pass
+        return web.json_response({"ok": sent > 0})
+
+    async def gift_order(self, p, name, phone, g, d):
+        f = lambda k, n=80: str(g.get(k) or "").strip()[:n]
+        need = ["first", "last", "country", "city", "street", "zip"]
+        latin = re.compile(r"^[\x20-\x7E]*$")
+        if any(not f(k) for k in need) or not all(latin.match(f(k)) for k in need + ["region", "apt", "rphone"]):
+            return web.json_response({"ok": False}, status=400)
+        mode = "photo" if g.get("mode") == "photo" else "write"
+        note = f("text", 300)
+        photo = None
+        if mode == "photo":
+            try:
+                raw = base64.b64decode(str(g.get("photo") or "").split(",")[-1])
+                im = Image.open(io.BytesIO(raw)).convert("RGB"); im.thumbnail((1600, 1600)); photo = io.BytesIO(); im.save(photo, "JPEG", quality=88)
+            except Exception:
+                return web.json_response({"ok": False}, status=400)
+        elif not note:
+            return web.json_response({"ok": False}, status=400)
+        addr = "\n".join(x for x in [f"{f('first')} {f('last')}", f"{f('street')}" + (f", apt {f('apt')}" if f('apt') else ""),
+                                       f"{f('zip')} {f('city')}" + (f", {f('region')}" if f('region') else ""), f("country"),
+                                       (f"tel {f('rphone')}" if f("rphone") else "")] if x.strip())
+        text = (f"🎁 Открытка в подарок · {GIFT_PRICE} AMD\n{p['name']}\n\nКому:\n{addr}\n\n"
+                f"Подпись: {'фото почерка покупателя (ниже)' if mode == 'photo' else 'пишем от руки сами'}\n"
+                + (f"Текст: {note}\n" if note else "") +
+                f"\nЗаказчик: {name}, {phone}\nЯзык страницы: {str(d.get('lang') or '-')[:5]}\n"
+                f"Отправить в течение 2 рабочих дней. Оплата: уточнить с заказчиком.")
+        sent = 0
+        for cid in self.admin_chats():
+            try:
+                await self.bot.send_photo(cid, FSInputFile(self.dir / f"{p['id']}.jpg"), caption=text[:1024]); sent += 1
+                if photo:
+                    await self.bot.send_photo(cid, BufferedInputFile(photo.getvalue(), "handwriting.jpg"), caption="Почерк для открытки")
             except Exception:
                 pass
         return web.json_response({"ok": sent > 0})
@@ -210,6 +251,41 @@ def back_card(bg, acc, color, w=1240, h=1748):
     d.text((qx, qy + 324), "Someone in Yerevan", font=cap, fill=col)
     d.text((qx, qy + 364), "is calling you", font=cap, fill=col)
     return im
+
+
+FONT_URLS = ["https://cdn.jsdelivr.net/npm/@fontsource/caveat@5/files/caveat-latin-600-normal.woff",
+             "https://github.com/google/fonts/raw/main/ofl/caveat/Caveat%5Bwght%5D.ttf"]
+WISH = ["Barev, janik!", "Missing you and", "our walks in Yerevan.", "Happy New Year!", "With love, Ani"]
+
+
+def hand_font(folder):
+    """Caveat (SIL Open Font License) for the handwriting sample; downloaded once and kept on the volume."""
+    f = folder / "Caveat.font"
+    for url in ([] if f.exists() else FONT_URLS):
+        try:
+            data = urllib.request.urlopen(url, timeout=20).read()
+            ImageFont.truetype(io.BytesIO(data), 40)
+            f.write_bytes(data); break
+        except Exception:
+            continue
+    return str(f) if f.exists() else None
+
+
+def handwrite(card, font_path, w=1240, h=1748):
+    """Example wish written by hand in the MESSAGE half of the back."""
+    if not font_path:
+        return card
+    layer = Image.new("RGBA", card.size, (0, 0, 0, 0)); d = ImageDraw.Draw(layer)
+    sy = h / 1303; size = 80
+    while size > 40 and max(ImageFont.truetype(font_path, size).getlength(x) for x in WISH) > 600:
+        size -= 2
+    f = ImageFont.truetype(font_path, size)
+    for i, line in enumerate(WISH):
+        y = round((233 + 164.5 * i) * sy) - 14
+        d.text((44 + (90 if i == 4 else 0), y), line, font=f, fill=(28, 46, 140, 235), anchor="ls")
+    layer = layer.rotate(1.2, resample=Image.BICUBIC, center=(0, 0))
+    out = card.convert("RGBA"); out.alpha_composite(layer)
+    return out.convert("RGB")
 
 
 def card_jpg(card, path):
