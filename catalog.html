@@ -45,13 +45,14 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
   clip-path:polygon(3% 0,97% 2%,100% 20%,96% 38%,100% 55%,95% 72%,99% 88%,96% 100%,4% 98%,0 82%,5% 64%,1% 47%,5% 30%,0 14%)}
 .mini:nth-child(even) .tape,.tile:nth-child(even) .tape{transform:rotate(2deg)}
 .pc .p{background:none!important;padding:0!important;box-shadow:none!important}
-.pc .p img{box-shadow:3px 4px 0 var(--ink)}
+.pc .p img{box-shadow:0 6px 14px rgba(10,26,85,.22),0 1px 3px rgba(10,26,85,.18)}
+.mini.pc,.tile.pc,.big.pc,.mini2.pc{background:none!important;box-shadow:none!important;color:var(--ink)!important}
 .t2{display:none}
 .big.pc>.tape{display:none}
 .big.pc .t2{display:block;top:-11px}
 .mini.pc .tape{top:16px}
 .mini.pc img{aspect-ratio:105/148}
-.mini.pc b,.mini.pc em{color:var(--on)}
+.mini.pc b,.mini.pc em{color:var(--ink)}
 .tile.pc img{object-fit:contain}
 @media(max-width:520px){.cats>.tile.pc:last-child:nth-child(odd) .tape{left:calc(11px + 19%)}}
 .mini.pc b,.mini.pc em{padding:0}
