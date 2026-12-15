@@ -37,12 +37,11 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .tile{position:relative;border:0;text-align:left;cursor:pointer;background:var(--bg);color:var(--on);border-radius:0;padding:24px 11px 12px;box-shadow:5px 6px 0 var(--ink)}
 .tile .p{background:#fff;padding:3px;box-shadow:3px 4px 0 var(--ink)}
-.tile img,.tile .soon{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.tile img,.tile .soon{display:block;width:100%;aspect-ratio:105/148;object-fit:cover}
 .soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT","Noto Sans Armenian",system-ui}
 .tile b{display:block;font:700 17px "Futura PT","Noto Sans Armenian",system-ui;margin-top:8px}
 .tile i{font:400 13px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;opacity:.8}
 .tile[disabled]{cursor:default}
-@media(max-width:520px){.cats>.tile:last-child:nth-child(odd){grid-column:1/-1;display:flex;gap:12px;align-items:center}.cats>.tile:last-child:nth-child(odd) .p{flex:0 0 38%}}
 .tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2;transform:rotate(-2.5deg);
   clip-path:polygon(3% 0,97% 2%,100% 20%,96% 38%,100% 55%,95% 72%,99% 88%,96% 100%,4% 98%,0 82%,5% 64%,1% 47%,5% 30%,0 14%)}
 .mini:nth-child(even) .tape,.tile:nth-child(even) .tape{transform:rotate(2deg)}
@@ -66,7 +65,6 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:
 .mini.pc img{aspect-ratio:105/148}
 .mini.pc b,.mini.pc em{color:#fff}
 .tile.pc img{aspect-ratio:105/148;object-fit:cover}
-@media(max-width:520px){.cats>.tile.pc:last-child:nth-child(odd) .tape{left:calc(11px + 19%)}}
 .mini.pc b,.mini.pc em{padding:0}
 .sec{position:relative;isolation:isolate;display:inline-flex;align-items:baseline;gap:10px;margin:26px 0 4px;padding:8px 14px 7px;text-align:left;color:var(--ink)}
 .sec::before{content:"";position:absolute;inset:0;border-radius:14px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:4px 5px 0 #0A1A55}
@@ -75,7 +73,7 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:
 .row::-webkit-scrollbar{display:none}
 .mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--bg);border-radius:0;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
 .mini .p{background:#fff;padding:3px 3px 8px;box-shadow:3px 4px 0 var(--ink)}
-.mini img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2d4a36}
+.mini img{display:block;width:100%;aspect-ratio:105/148;object-fit:cover;background:#2d4a36}
 .mini b{display:block;font:700 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px;padding:0 5px}
 .mini em{font:700 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;padding:0 5px}
 .mini .tape{width:48px;margin-left:-24px;top:15px;height:14px}
@@ -151,6 +149,8 @@ input{color:var(--ink)}
 .tile:not(.pc)::before,.mini:not(.pc)::before,.big:not(.pc)::before,.mini2:not(.pc)::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;filter:url(#rough);background:var(--nz),var(--bg);box-shadow:5px 6px 0 var(--ink)}
 .p{filter:url(#edge)}
 .pc .p{filter:none}
+.tile.pc .p{padding:3px!important;background:transparent!important}
+.mini.pc .p{padding:3px 3px 8px!important;background:transparent!important}
 .mini.pc,.tile.pc,.big.pc{position:relative;isolation:isolate}
 .mini.pc::before,.tile.pc::before,.big.pc::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:6px;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:5px 6px 0 #0A1A55}
 .mini.pc,.tile.pc,.big.pc,.big.pc .info,.big.pc h3,.big.pc .desc,.mini.pc b,.mini.pc em,.tile.pc b,.tile.pc i{color:#0A1A55!important}
