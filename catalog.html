@@ -12,10 +12,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="description" content="T-shirts, postcards and more, made in Yerevan.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@500;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;700;800&display=swap">
 <style>
 @font-face{font-family:"Futura PT";src:url(/fonts/Heavy.otf);font-weight:800;font-display:swap}
 @font-face{font-family:"Futura PT";src:url(/fonts/Medium.otf);font-weight:500;font-display:swap}
+@font-face{font-family:"Futura PT";src:url(/fonts/Book.otf);font-weight:400;font-display:swap}
+@font-face{font-family:"Futura PT";src:url(/fonts/Demi.otf);font-weight:700;font-display:swap}
 :root{--nz:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .2 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");--ink:#0A1A55}
 .t-blue{--bg:#1433A2;--acc:#D9F813;--on:#fff}
 .t-lilac{--bg:#BB84EF;--acc:#D9F813;--on:#0A1A55}
@@ -26,19 +28,19 @@ button,input,textarea{font:inherit;color:inherit}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.back{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;color:#fff;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.back{font:500 16px "Futura PT","Noto Sans Armenian",system-ui;color:#fff;text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .langs{display:flex;gap:6px}
-.langs button{border:1.5px solid #fff;background:none;border-radius:20px;padding:5px 11px;font:500 14px "Futura PT","Noto Sans Armenian",system-ui;cursor:pointer}
-.langs button[aria-pressed=true]{background:#fff;color:var(--ink)}
-h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4px;text-align:left}
+.langs{gap:4px}.langs button{min-height:36px;padding:0 9px;border:1px solid #D9F813;border-radius:22px;background:transparent;color:#D9F813;font:500 13px "Futura PT","Noto Sans Armenian",system-ui;cursor:pointer}
+.langs button[aria-pressed=true]{background:#D9F813;color:#1433A2;border-color:#D9F813}
+h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:uppercase;letter-spacing:.03em;margin:22px 0 4px;text-align:left}
 .lead{margin:0 0 16px;font:500 17px/1.3 "Futura PT","Noto Sans Armenian",system-ui;text-align:left}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .tile{position:relative;border:0;text-align:left;cursor:pointer;background:var(--bg);color:var(--on);border-radius:0;padding:24px 11px 12px;box-shadow:5px 6px 0 var(--ink)}
 .tile .p{background:#fff;padding:3px;box-shadow:3px 4px 0 var(--ink)}
 .tile img,.tile .soon{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT","Noto Sans Armenian",system-ui}
-.tile b{display:block;font:800 17px "Futura PT","Noto Sans Armenian",system-ui;margin-top:8px}
-.tile i{font:500 13px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;opacity:.8}
+.tile b{display:block;font:700 17px "Futura PT","Noto Sans Armenian",system-ui;margin-top:8px}
+.tile i{font:400 13px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;opacity:.8}
 .tile[disabled]{cursor:default}
 @media(max-width:520px){.cats>.tile:last-child:nth-child(odd){grid-column:1/-1;display:flex;gap:12px;align-items:center}.cats>.tile:last-child:nth-child(odd) .p{flex:0 0 38%}}
 .tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2;transform:rotate(-2.5deg);
@@ -47,36 +49,47 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .pc .p{background:none!important;padding:0!important;box-shadow:none!important}
 .pc .p img{box-shadow:0 6px 14px rgba(10,26,85,.22),0 1px 3px rgba(10,26,85,.18)}
 .mini.pc,.tile.pc,.big.pc,.mini2.pc{background:none!important;box-shadow:none!important;color:#fff!important}
-.t2{display:none}
+.t2,.tape{display:none!important}
+.p{position:relative}
+.p::before{content:"";position:absolute;left:50%;top:-10px;width:60px;height:19px;margin-left:-30px;z-index:3;pointer-events:none;opacity:.86;transform:rotate(-3deg);
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 7px),var(--nz),var(--acc);
+  clip-path:polygon(0 4%,4% 0,96% 3%,100% 10%,97% 22%,100% 34%,96% 47%,100% 60%,97% 73%,100% 86%,96% 100%,3% 97%,0 86%,3% 72%,0 59%,4% 46%,0 33%,3% 20%)}
+.mini:nth-child(even) .p::before,.tile:nth-child(even) .p::before{transform:rotate(2.5deg)}
+.mini .p::before{width:52px;height:17px;margin-left:-26px;top:-9px}
+.ph .p::before{width:84px;height:24px;margin-left:-42px;top:-12px}
+.mini2 .p::before{display:none}
+.pc .p::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.1)),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),var(--nz),#EDEBE4;opacity:.8}
 .big.pc>.tape{display:none}
-.big.pc .t2{display:block;top:-11px}
+.big.pc .t2{display:block;top:-8px}
 .mini.pc .tape{top:16px}
+.tile .tape{top:17px}
 .mini.pc img{aspect-ratio:105/148}
 .mini.pc b,.mini.pc em{color:#fff}
 .tile.pc img{aspect-ratio:105/148;object-fit:cover}
 @media(max-width:520px){.cats>.tile.pc:last-child:nth-child(odd) .tape{left:calc(11px + 19%)}}
 .mini.pc b,.mini.pc em{padding:0}
-.sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;text-align:left}
-.sec b{font:800 26px "Futura PT","Noto Sans Armenian",system-ui}.sec span{font:500 15px "Futura PT","Noto Sans Armenian",system-ui;opacity:.75}
+.sec{position:relative;isolation:isolate;display:inline-flex;align-items:baseline;gap:10px;margin:26px 0 4px;padding:8px 14px 7px;text-align:left;color:var(--ink)}
+.sec::before{content:"";position:absolute;inset:0;border-radius:14px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:4px 5px 0 #0A1A55}
+.sec b{font:800 22px "Futura PT","Noto Sans Armenian",system-ui;text-transform:uppercase;letter-spacing:.03em}.sec span{font:400 14px "Futura PT","Noto Sans Armenian",system-ui;opacity:.8}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px 2px;margin-right:-16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--bg);border-radius:0;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
 .mini .p{background:#fff;padding:3px 3px 8px;box-shadow:3px 4px 0 var(--ink)}
 .mini img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2d4a36}
-.mini b{display:block;font:800 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px;padding:0 5px}
-.mini em{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;padding:0 5px}
-.mini .tape{width:48px;margin-left:-24px;top:9px;height:14px}
+.mini b{display:block;font:700 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px;padding:0 5px}
+.mini em{font:700 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;padding:0 5px}
+.mini .tape{width:48px;margin-left:-24px;top:15px;height:14px}
 .empty{font:500 17px "Futura PT","Noto Sans Armenian",system-ui;padding:20px 0}
 .sheet{position:fixed;inset:0;background:#1433A2;display:flex;justify-content:center;z-index:9}
 .sheet[hidden]{display:none}
 .box{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));text-align:left}
 .bar{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;min-height:40px}
-.bar .back2{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;background:none;border:0;padding:0;cursor:pointer;color:#fff}
+.bar .back2{font:500 16px "Futura PT","Noto Sans Armenian",system-ui;background:none;border:0;padding:0;cursor:pointer;color:#fff}
 .close{border:0;background:none;font:800 30px/1 system-ui;cursor:pointer;padding:2px 6px;color:#fff}
 .step{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .step[hidden]{display:none}
 .big{flex:1 1 auto;min-height:0;position:relative;background:var(--bg);color:var(--on);border-radius:0;padding:30px 16px 16px;box-shadow:5px 6px 0 var(--ink);display:flex;flex-direction:column;margin-top:4px}
-.big .tape{width:84px;margin-left:-42px;top:16px;height:20px}
+.big .tape{width:84px;margin-left:-42px;top:22px;height:20px}
 .ph{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
 .ph{align-items:center}
 .ph .p{position:relative;background:#fff;padding:3px;box-shadow:4px 5px 0 var(--ink)}
@@ -86,14 +99,15 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .pdots i.on{background:var(--ink)}
 .ph img{display:block;width:auto;aspect-ratio:2/3;object-fit:cover}
 .info{flex:0 0 auto;padding-top:14px}
-.info h3{margin:0;font:800 18px/1.2 "Futura PT","Noto Sans Armenian",system-ui}
-.desc{font:500 13px/1.35 "Futura PT","Noto Sans Armenian",system-ui;opacity:.85;margin-top:4px}
+.info h3{margin:0;font:700 18px/1.2 "Futura PT","Noto Sans Armenian",system-ui}
+.desc{font:400 13px/1.35 "Futura PT","Noto Sans Armenian",system-ui;opacity:.85;margin-top:4px}
 .dots{display:flex;gap:10px;margin-top:12px}
 .dots button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
 .dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.buy[hidden]{display:none!important}
 .buy{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.price{font:800 26px "Futura PT","Noto Sans Armenian",system-ui;white-space:nowrap}
-.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT","Noto Sans Armenian",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
+.price{font:700 26px "Futura PT","Noto Sans Armenian",system-ui;white-space:nowrap}
+.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:700 17px "Futura PT","Noto Sans Armenian",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translate(3px,4px);box-shadow:none}
 .mini2{display:flex;gap:14px;align-items:center;background:var(--bg);color:var(--on);border-radius:0;padding:12px;box-shadow:4px 5px 0 var(--ink);margin-top:4px}
 .mini2 .p{background:#fff;padding:3px;box-shadow:3px 4px 0 var(--ink);flex:0 0 auto}
@@ -117,23 +131,55 @@ input{color:var(--ink)}
 .lava{position:fixed;inset:0;z-index:0;overflow:hidden;background:#1433A2;pointer-events:none}
 .sheet .lava{position:absolute}
 .box{position:relative;z-index:1}
-.lava i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.95;animation:lava 16s ease-in-out infinite alternate;will-change:transform}
-.lava i:nth-child(1){left:-25vw;top:-12vh;width:85vw;height:85vw;background:#BB84EF}
-.lava i:nth-child(2){right:-30vw;top:22vh;width:90vw;height:90vw;background:#F4729E;animation-delay:-4s}
-.lava i:nth-child(3){left:-20vw;top:52vh;width:80vw;height:80vw;background:#067B35;animation-delay:-8s}
-.lava i:nth-child(4){right:-15vw;bottom:-15vh;width:70vw;height:70vw;background:#D9F813;animation-delay:-11s}
-@keyframes lava{0%{transform:translate(0,0) scale(1)}50%{transform:translate(18vw,-12vh) scale(1.2)}100%{transform:translate(-14vw,10vh) scale(.9)}}
+.lava i{position:absolute;left:15vw;top:30vh;width:72vw;height:72vw;border-radius:50%;filter:blur(64px);opacity:.9;will-change:transform;animation:26s ease-in-out infinite alternate}
+.lava i:nth-child(1){background:#BB84EF;animation-name:l1}
+.lava i:nth-child(2){background:#F4729E;animation-name:l2;animation-duration:31s}
+.lava i:nth-child(3){background:#067B35;animation-name:l3;animation-duration:28s}
+.lava i:nth-child(4){background:#D9F813;opacity:.6;width:60vw;height:60vw;animation-name:l4;animation-duration:34s}
+.lava i:nth-child(5){background:#3B5BD6;animation-name:l5;animation-duration:29s}
+@keyframes l1{0%{transform:translate(-45vw,-35vh)}33%{transform:translate(35vw,-10vh)}66%{transform:translate(-10vw,40vh)}100%{transform:translate(40vw,30vh)}}
+@keyframes l2{0%{transform:translate(40vw,-30vh)}33%{transform:translate(-40vw,10vh)}66%{transform:translate(30vw,45vh)}100%{transform:translate(-35vw,-20vh)}}
+@keyframes l3{0%{transform:translate(-40vw,40vh)}33%{transform:translate(20vw,-35vh)}66%{transform:translate(45vw,20vh)}100%{transform:translate(-30vw,0)}}
+@keyframes l4{0%{transform:translate(45vw,45vh)}33%{transform:translate(-35vw,25vh)}66%{transform:translate(0,-35vh)}100%{transform:translate(35vw,0)}}
+@keyframes l5{0%{transform:translate(0,0)}33%{transform:translate(-40vw,-30vh)}66%{transform:translate(40vw,-5vh)}100%{transform:translate(-20vw,45vh)}}
 @media(prefers-reduced-motion:reduce){.lava i{animation:none}}
 .done{font:800 22px/1.25 "Futura PT","Noto Sans Armenian",system-ui;padding:30px 2px 8px}
+.btn{position:relative;isolation:isolate;background:transparent!important;box-shadow:none!important;color:var(--ink)!important}
+.btn::before{content:"";position:absolute;inset:0;border-radius:16px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:5px 6px 0 #0A1A55}
+.btn.chk::before{background:repeating-conic-gradient(#3B5BD6 0 25%,#E9EEF9 0 50%) 0 0/9px 9px}
+.btn.chk::after{content:"";position:absolute;inset:6px;border-radius:12px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA}
+.buy2{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.buy2[hidden]{display:none}
+.buy2 .btn{display:flex;flex-direction:column;align-items:flex-start;text-align:left;width:100%;padding:13px 16px}
+.buy2 .btn b{display:flex;justify-content:space-between;width:100%;font:800 18px "Futura PT","Noto Sans Armenian",system-ui}
+.buy2 .btn small{font:500 13px/1.3 "Futura PT","Noto Sans Armenian",system-ui;margin-top:3px}
+.gform h2{font:800 24px "Futura PT","Noto Sans Armenian",system-ui;margin:10px 0 2px}
+.gform .note{font:500 13px/1.35 "Futura PT","Noto Sans Armenian",system-ui;background:rgba(10,26,85,.55);border-radius:12px;padding:10px 12px;margin:12px 0 4px}
+.gform .two{display:flex;gap:10px}.gform .two>div{flex:1;min-width:0}
+.gform textarea{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px;color:var(--ink);min-height:96px;resize:vertical}
+.modes{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+.modes button{border:1.5px solid #fff;background:none;color:#fff;border-radius:12px;padding:10px 12px;text-align:left;font:500 15px "Futura PT","Noto Sans Armenian",system-ui;cursor:pointer}
+.modes button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.cnt{font:500 12px "Futura PT",system-ui;opacity:.75;text-align:right;margin-top:3px}
+#step3{overflow-y:auto}
+.tright{display:flex;align-items:center;gap:8px}
+.record-toggle{position:relative;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#151515;display:grid;place-items:center;cursor:pointer}
+.record-disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 15deg,transparent 0 14%,#fff3 19%,transparent 23% 64%,#fff2 70%,transparent 75%),repeating-radial-gradient(circle,#252525 0 1px,#111 1px 3px)}
+.record-toggle.playing .record-disc{animation:record-spin 3s linear infinite}
+@keyframes record-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.record-toggle.playing .record-disc{animation:none}}
+.record-symbol{position:relative;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;background:#D9F813;color:#1433A2;font:10px/1 sans-serif}
 </style></head>
 <body class="t-blue">
-<div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter></defs></svg>
 <canvas id="snow"></canvas>
 <div class="wrap">
   <div class="top">
     <button class="back" id="back"></button>
-    <div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="hy">ՀԱՅ</button></div>
+    <div class="tright"><div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="hy">ՀԱՅ</button></div><button class="record-toggle" id="rec" type="button" aria-label="Music"><span class="record-disc" aria-hidden="true"></span><span class="record-symbol" aria-hidden="true">▶</span></button></div>
   </div>
+<audio id="music" preload="none"></audio>
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
   <div id="list"></div>
@@ -141,7 +187,7 @@ input{color:var(--ink)}
 </div>
 
 <div class="sheet" hidden>
-  <div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="box">
     <div class="bar"><button type="button" class="back2" id="back2" hidden></button><span></span><button type="button" class="close" aria-label="Close">×</button></div>
     <div class="step" id="step1">
@@ -149,7 +195,11 @@ input{color:var(--ink)}
         <div class="ph"><div class="p"><div class="tape t2"></div><img id="pimg" alt=""><div class="pdots" id="pdots"><i class="on"></i><i></i></div></div></div>
         <div class="info"><h3 id="ps"></h3><div class="desc" id="pc"></div>
           <div class="dots" id="dots"></div>
-          <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
+          <div class="buy" id="buy1"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
+          <div class="buy2" id="buy2" hidden>
+            <button type="button" class="btn" id="forMe"><b><span data-t="forMe"></span><span id="pp1"></span></b></button>
+            <button type="button" class="btn chk" id="asGift"><b><span data-t="asGift"></span><span>3 000 ֏</span></b><small data-t="giftSub"></small></button>
+          </div>
         </div>
       </div>
     </div>
@@ -164,6 +214,28 @@ input{color:var(--ink)}
         <div class="msg" role="status"></div>
       </form>
       <div class="done" hidden data-t="done"></div>
+    </div>
+    <div class="step" id="step3" hidden>
+      <form class="gform" id="gform" novalidate>
+        <h2 data-t="giftTitle"></h2>
+        <div class="desc" id="gtitle"></div>
+        <div class="note" data-t="latinNote"></div>
+        <div class="two"><div><label class="f" for="g-first" data-t="first"></label><input id="g-first" maxlength="40" autocomplete="off"></div><div><label class="f" for="g-last" data-t="last"></label><input id="g-last" maxlength="40" autocomplete="off"></div></div>
+        <label class="f" for="g-country" data-t="country"></label><input id="g-country" maxlength="40" autocomplete="off" placeholder="Germany">
+        <div class="two"><div><label class="f" for="g-city" data-t="city"></label><input id="g-city" maxlength="50" autocomplete="off"></div><div><label class="f" for="g-region" data-t="region"></label><input id="g-region" maxlength="50" autocomplete="off"></div></div>
+        <div class="two"><div style="flex:2"><label class="f" for="g-street" data-t="street"></label><input id="g-street" maxlength="80" autocomplete="off"></div><div><label class="f" for="g-apt" data-t="apt"></label><input id="g-apt" maxlength="12" autocomplete="off"></div></div>
+        <div class="two"><div><label class="f" for="g-zip" data-t="zip"></label><input id="g-zip" maxlength="16" autocomplete="off"></div><div><label class="f" for="g-rphone" data-t="rphone"></label><input id="g-rphone" type="tel" maxlength="30" autocomplete="off"></div></div>
+        <div class="pick" data-t="signTitle"></div>
+        <div class="modes"><button type="button" id="m-write" aria-pressed="true" data-t="mWrite"></button><button type="button" id="m-photo" aria-pressed="false" data-t="mPhoto"></button></div>
+        <div id="wishBox"><textarea id="g-text" maxlength="300"></textarea><div class="cnt" id="g-cnt">0 / 300</div></div>
+        <div id="photoBox" hidden><input id="g-photo" type="file" accept="image/*" style="background:#fff"></div>
+        <div class="pick" data-t="you"></div>
+        <label class="f" for="g-name" data-t="name"></label><input id="g-name" autocomplete="name" maxlength="60">
+        <label class="f" for="g-phone" data-t="phone"></label><input id="g-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+374">
+        <button class="btn send chk" type="submit" data-t="giftSend"></button>
+        <div class="msg" id="gmsg" role="status"></div>
+      </form>
+      <div class="done" id="gdone" hidden data-t="giftDone"></div>
     </div>
   </div>
 </div>
@@ -197,6 +269,22 @@ const T = {
   fail:["Could not send. Please try again or call us.","Не получилось отправить. Попробуйте ещё раз или позвоните нам.","Չհաջողվեց ուղարկել։ Փորձեք նորից կամ զանգահարեք մեզ։"],
   done:["Thank you! Your order has been sent. We will contact you.","Спасибо! Заказ отправлен. Мы свяжемся с вами.","Շնորհակալություն։ Պատվերն ուղարկված է։ Մենք կկապվենք ձեզ հետ։"],
   credit:["Site by Anasu Studio","Сайт сделан в Anasu Studio","Կայքը՝ Anasu Studio"],
+  forMe:["For yourself","Для себя","Ձեզ համար"], asGift:["Send as a gift","Отправить в подарок","Ուղարկել նվեր"],
+  giftSub:["we post it anywhere in the world · stamp and handwriting included","отправим в любую страну · марка и подпись от руки включены","կուղարկենք աշխարհի ցանկացած երկիր · նամականիշը և ձեռագիր մակագրությունը ներառված են"],
+  giftTitle:["Send as a gift","Отправить в подарок","Ուղարկել նվեր"],
+  latinNote:["Write the address in English (Latin letters): this is how we will write it on the postcard.","Адрес пишите латиницей, по-английски: так мы напишем его на открытке.","Հասցեն գրեք լատինատառ, անգլերենով. այդպես էլ այն կգրենք բացիկի վրա։"],
+  first:["First name","Имя","Անուն"], last:["Last name","Фамилия","Ազգանուն"], country:["Country","Страна","Երկիր"],
+  city:["City","Город","Քաղաք"], region:["Region / state (optional)","Область / штат (необязательно)","Մարզ / նահանգ (ըստ ցանկության)"],
+  street:["Street and house","Улица и дом","Փողոց և տուն"], apt:["Apt (optional)","Квартира (необязательно)","Բնակարան (ըստ ցանկության)"],
+  zip:["ZIP code","Индекс","Փոստային ինդեքս"], rphone:["Recipient's phone (optional)","Телефон получателя (необязательно)","Ստացողի հեռախոսը (ըստ ցանկության)"],
+  signTitle:["Message","Подпись","Մակագրություն"], mWrite:["We write it by hand for you","Напишем от руки за вас","Ձեռքով կգրենք մենք"],
+  mPhoto:["Upload a photo of your handwriting","Пришлите фото вашего почерка","Ուղարկեք ձեր ձեռագրի լուսանկարը"],
+  wishPh:["Your wish, up to 300 characters","Ваше пожелание, до 300 знаков","Ձեր մաղթանքը, մինչև 300 նիշ"],
+  you:["Your contacts","Ваши контакты","Ձեր կոնտակտները"], giftSend:["Order for 3 000 ֏","Заказать за 3 000 ֏","Պատվիրել 3 000 ֏"],
+  needAddr:["Please fill in first and last name, country, city, street and ZIP.","Заполните имя, фамилию, страну, город, улицу и индекс.","Լրացրեք անունը, ազգանունը, երկիրը, քաղաքը, փողոցը և ինդեքսը։"],
+  needLatin:["Please write the address in Latin letters.","Пишите адрес латиницей.","Հասցեն գրեք լատինատառ։"],
+  needWish:["Write the wish or upload a photo.","Напишите пожелание или пришлите фото.","Գրեք մաղթանքը կամ ուղարկեք լուսանկար։"],
+  giftDone:["Thank you! Your order is in. We will contact you about payment and post the card within 2 working days.","Спасибо! Заказ принят. Мы свяжемся с вами для оплаты и отправим открытку в течение 2 рабочих дней.","Շնորհակալություն։ Պատվերն ընդունված է։ Կկապվենք ձեզ հետ վճարման համար և բացիկը կուղարկենք 2 աշխատանքային օրվա ընթացքում։"],
   empty:["Nothing here yet. Come back soon!","Здесь пока пусто. Загляните чуть позже!","Այստեղ դեռ դատարկ է։ Այցելեք մի փոքր ուշ։"]
 };
 const CATS = ["tshirt","longsleeve","hoodie","tote","postcard"];
@@ -272,6 +360,11 @@ function fillItem() {
   const base = T.chips[IDX[lang]], chips = (p.cat === "tshirt" ? base : p.cat === "postcard" ? ["A6", base[2]] : [base[2], base[3]]).concat(p.note ? [p.note] : []);
   document.getElementById("pc").textContent = [desc(p)].concat(chips).filter(Boolean).join(" · ");
   document.getElementById("pp").textContent = price(p.price);
+  const pcard = p.cat === "postcard";
+  document.getElementById("buy1").hidden = pcard; document.getElementById("buy2").hidden = !pcard;
+  document.getElementById("pp1").textContent = price(p.price);
+  document.getElementById("gtitle").textContent = title(p) + (p.color ? " · " + t(p.color) : "");
+  document.getElementById("g-text").placeholder = t("wishPh");
   const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
   const dots = document.getElementById("dots");
   dots.hidden = sibs.length < 2;
@@ -297,7 +390,9 @@ function fitPhoto() {
 }
 addEventListener("resize", fitPhoto);
 function showStep(n) {
-  step1.hidden = n !== 1; step2.hidden = n !== 2; back2.hidden = n !== 2;
+  const step3 = document.getElementById("step3");
+  step1.hidden = n !== 1; step2.hidden = n !== 2; step3.hidden = n !== 3; back2.hidden = n === 1;
+  if (n === 3) { document.getElementById("gform").hidden = false; document.getElementById("gdone").hidden = true; document.getElementById("gmsg").textContent = ""; }
   if (n === 2) { form.hidden = false; step2.querySelector(".done").hidden = true; msg.textContent = ""; }
   if (n === 1) requestAnimationFrame(fitPhoto);
 }
@@ -306,6 +401,34 @@ function openItem(id) {
   size = ""; side = 0; fillItem(); sheet.hidden = false; showStep(1);
 }
 document.getElementById("toForm").onclick = () => showStep(2);
+document.getElementById("forMe").onclick = () => showStep(2);
+document.getElementById("asGift").onclick = () => showStep(3);
+let gmode = "write";
+const setMode = m => { gmode = m; document.getElementById("m-write").setAttribute("aria-pressed", String(m === "write")); document.getElementById("m-photo").setAttribute("aria-pressed", String(m === "photo")); document.getElementById("wishBox").hidden = m !== "write"; document.getElementById("photoBox").hidden = m !== "photo"; };
+document.getElementById("m-write").onclick = () => setMode("write");
+document.getElementById("m-photo").onclick = () => setMode("photo");
+document.getElementById("g-text").oninput = e => { document.getElementById("g-cnt").textContent = e.target.value.length + " / 300"; };
+const shrink = file => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => { const im = new Image(); im.onload = () => { const k = Math.min(1, 1400 / Math.max(im.width, im.height)); const cv = document.createElement("canvas"); cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k); cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height); ok(cv.toDataURL("image/jpeg", .85)); }; im.onerror = no; im.src = r.result; }; r.onerror = no; r.readAsDataURL(file); });
+document.getElementById("gform").onsubmit = async e => {
+  e.preventDefault();
+  const v = id => document.getElementById("g-" + id).value.trim(), gm = document.getElementById("gmsg");
+  const g = {first: v("first"), last: v("last"), country: v("country"), city: v("city"), region: v("region"), street: v("street"), apt: v("apt"), zip: v("zip"), rphone: v("rphone"), mode: gmode, text: v("text")};
+  if (["first", "last", "country", "city", "street", "zip"].some(k => !g[k])) { gm.textContent = t("needAddr"); return; }
+  if (["first", "last", "country", "city", "region", "street", "apt", "zip", "rphone"].some(k => !/^[\x20-\x7E]*$/.test(g[k]))) { gm.textContent = t("needLatin"); return; }
+  const file = document.getElementById("g-photo").files[0];
+  if ((gmode === "write" && !g.text) || (gmode === "photo" && !file)) { gm.textContent = t("needWish"); return; }
+  const name = v("name"), phone = v("phone");
+  if (!name || (phone.match(/\d/g) || []).length < 6) { gm.textContent = t("need"); return; }
+  const send = e.target.querySelector(".send"); send.disabled = true; gm.textContent = t("sending");
+  try {
+    if (gmode === "photo") g.photo = await shrink(file);
+    const r = await fetch("/api/order", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: current.id, name, phone, lang, gift: g})});
+    const d = await r.json().catch(() => ({}));
+    if (!d.ok) throw 0;
+    e.target.hidden = true; document.getElementById("gdone").hidden = false;
+  } catch { gm.textContent = t("fail"); }
+  send.disabled = false;
+};
 const flip = () => { if ((current.photos || 1) > 1) { side = 1 - side; fillItem(); } };
 const pimgEl = document.getElementById("pimg"); let tx = null;
 pimgEl.onclick = flip;
@@ -313,6 +436,7 @@ pimgEl.addEventListener("load", fitPhoto);
 pimgEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
 pimgEl.addEventListener("touchend", e => { if (tx !== null && Math.abs(e.changedTouches[0].clientX - tx) > 40) flip(); tx = null; });
 back2.onclick = () => showStep(1);
+const IV2 = "3";
 sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
 form.onsubmit = async e => {
   e.preventDefault();
@@ -353,6 +477,20 @@ form.onsubmit = async e => {
 })();
 
 render();
+(() => {
+  const MK = "barev.music", TR = ["/music/barev-one.mp3", "/music/barev-two.mp3"];
+  const pl = document.getElementById("music"), rec = document.getElementById("rec"), sym = rec.querySelector(".record-symbol");
+  let leaving = false;
+  const ui = () => { const on = !pl.paused && !pl.ended; rec.classList.toggle("playing", on); sym.textContent = on ? "■" : "▶"; };
+  const save = () => { if (leaving) return; try { sessionStorage.setItem(MK, JSON.stringify({src: pl.getAttribute("src"), t: pl.currentTime || 0, on: !pl.paused && !pl.ended})); } catch {} };
+  ["play", "pause", "ended"].forEach(ev => pl.addEventListener(ev, () => { ui(); save(); }));
+  pl.addEventListener("ended", () => { const i = TR.indexOf(pl.getAttribute("src")); pl.src = TR[(i + 1) % TR.length]; pl.play().catch(() => {}); });
+  addEventListener("pagehide", () => { save(); leaving = true; });
+  let m = null; try { m = JSON.parse(sessionStorage.getItem(MK) || "null"); } catch {}
+  const start = (src, t) => { pl.src = src; const go = () => { try { pl.currentTime = t || 0; } catch {} pl.play().catch(() => { const once = () => { removeEventListener("pointerdown", once, true); pl.play().catch(() => {}); }; addEventListener("pointerdown", once, true); }); }; pl.addEventListener("loadedmetadata", go, {once: true}); pl.load(); };
+  rec.onclick = e => { e.stopPropagation(); if (!pl.paused && !pl.ended) return pl.pause(); if (pl.getAttribute("src")) return void pl.play().catch(() => {}); start((m && m.src) || TR[0], m && m.t); };
+  if (m && m.on && m.src) start(m.src, m.t);
+})();
 fetch("/api/products").then(r => r.json()).then(d => { items = (Array.isArray(d) ? d : []).map(norm); render(); }).catch(() => render());
 </script>
 </body></html>
