@@ -402,7 +402,7 @@ function fillItem() {
   document.getElementById("g-text").placeholder = t("wishPh");
   for (const o of document.querySelectorAll("input.opt")) o.placeholder = t("optPh");
   const cs = document.getElementById("g-country"), keep = cs.value;
-  cs.innerHTML = `<option value="">${esc(t("pickCountry"))}</option>` + [COUNTRIES_TOP, COUNTRIES].map(l => l.map(([n, k]) => `<option value="${esc(n)}" data-code="+${k}">${esc(n)} (+${k})</option>`).join("")).join('<option disabled>──────────</option>');
+  cs.innerHTML = `<option value="">${esc(t("pickCountry"))}</option>` + [COUNTRIES_TOP, COUNTRIES].map(l => l.map(([n, k]) => `<option value="${esc(n)}" data-code="+${k}">${esc(n)}</option>`).join("")).join('<option disabled>──────────</option>');
   cs.value = keep; cs.onchange = () => { const o = cs.selectedOptions[0]; document.getElementById("g-code").textContent = (o && o.dataset.code) || "+"; };
   const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
   const dots = document.getElementById("dots");
