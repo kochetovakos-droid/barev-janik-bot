@@ -100,6 +100,7 @@ register_reward_handlers(dp, rewards, bot, lambda: rewards.admin_chats(ADMINS), 
 postcard_stats = PostcardStats(DATA / "postcard-stats.sqlite3", load, DOMAIN)
 postcard_stats.register_telegram(dp, is_admin)
 catalog = Catalog(DATA, bot, lambda: rewards.admin_chats(ADMINS))
+catalog.seed()
 
 
 def card_kb(i, ids):
@@ -235,6 +236,22 @@ async def font(request):
     return web.FileResponse(BASE / request.match_info["name"], headers={"Content-Type": "font/otf", "Cache-Control": "public, max-age=604800"})
 
 
+def og_image():
+    """Link preview: logo on blue, drawn once with the brand font."""
+    f = DATA / "og.png"
+    if not f.exists():
+        im = Image.new("RGB", (1200, 630), (20, 51, 162)); d = ImageDraw.Draw(im)
+        font = ImageFont.truetype(str(BASE / "Heavy.otf"), 190)
+        d.text((90, 300), "BAREV,", font=font, fill=(217, 248, 19), anchor="ls")
+        d.text((90, 520), "JANIK", font=font, fill=(217, 248, 19), anchor="ls")
+        im.save(f)
+    return f
+
+
+async def og(_):
+    return web.FileResponse(og_image(), headers={"Content-Type": "image/png", "Cache-Control": "public, max-age=86400"})
+
+
 async def music(request):
     return web.FileResponse(BASE / request.match_info["filename"], headers={"Content-Type": "audio/mpeg"})
 
@@ -258,6 +275,7 @@ async def main():
     app.router.add_post("/api/postcard-events", postcard_stats.web_event)
     app.router.add_post("/api/page-actions", postcard_stats.web_action)
     app.router.add_get("/catalog", catalog_page)
+    app.router.add_get("/og.png", og)
     app.router.add_get(r"/fonts/{name:(?:Heavy|Medium)\.otf}", font)
     catalog.routes(app)
     game.routes(app)
