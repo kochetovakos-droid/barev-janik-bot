@@ -41,7 +41,18 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .tile i{font:500 13px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;opacity:.8}
 .tile[disabled]{cursor:default}
 @media(max-width:520px){.cats>.tile:last-child:nth-child(odd){grid-column:1/-1;display:flex;gap:12px;align-items:center}.cats>.tile:last-child:nth-child(odd) .p{flex:0 0 38%}}
-.tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2}
+.tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2;transform:rotate(-2.5deg);
+  clip-path:polygon(3% 0,97% 2%,100% 20%,96% 38%,100% 55%,95% 72%,99% 88%,96% 100%,4% 98%,0 82%,5% 64%,1% 47%,5% 30%,0 14%)}
+.mini:nth-child(even) .tape,.tile:nth-child(even) .tape{transform:rotate(2deg)}
+.pc .p{background:none!important;padding:0!important;box-shadow:none!important}
+.pc .p img{box-shadow:3px 4px 0 var(--ink);outline:3px solid #fff;outline-offset:-3px}
+.t2{display:none}
+.big.pc>.tape{display:none}
+.big.pc .t2{display:block;top:-11px}
+.mini.pc .tape{top:16px}
+.mini.pc img{aspect-ratio:105/148}
+.mini.pc b,.mini.pc em{color:var(--on)}
+.tile.pc img{object-position:bottom}
 .sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;text-align:left}
 .sec b{font:800 26px "Futura PT","Noto Sans Armenian",system-ui}.sec span{font:500 15px "Futura PT","Noto Sans Armenian",system-ui;opacity:.75}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px 2px;margin-right:-16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
@@ -117,7 +128,7 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;b
     <div class="bar"><button type="button" class="back2" id="back2" hidden></button><span></span><button type="button" class="close" aria-label="Close">×</button></div>
     <div class="step" id="step1">
       <div class="big"><div class="tape"></div>
-        <div class="ph"><div class="p"><img id="pimg" alt=""><div class="pdots" id="pdots"><i class="on"></i><i></i></div></div></div>
+        <div class="ph"><div class="p"><div class="tape t2"></div><img id="pimg" alt=""><div class="pdots" id="pdots"><i class="on"></i><i></i></div></div></div>
         <div class="info"><h3 id="ps"></h3><div class="desc" id="pc"></div>
           <div class="dots" id="dots"></div>
           <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
@@ -201,13 +212,13 @@ function render() {
   const cat = route(), list = document.getElementById("list"), back = document.getElementById("back");
   document.getElementById("lead").textContent = t("lead");
   if (!cat) {
-    back.textContent = t("home"); back.onclick = () => { location.href = "/"; };
+    back.textContent = t("home"); back.onclick = () => { location.href = "/?view=menu"; };
     document.getElementById("title").textContent = t("title");
     list.innerHTML = `<div class="cats">` + CATS.map(c => {
       const ps = items.filter(p => p.cat === c), cover = ps[0];
       const ncol = new Set(ps.map(p => p.series).filter(Boolean)).size;
       const info = !ps.length ? t("soon") : ncol > 1 ? `${ncol} ${t("cols")}` : `${ps.length} ${t("items")}`;
-      return `<button class="tile" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
+      return `<button class="tile${c === "postcard" ? " pc" : ""}" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
     }).join("") + `</div>`;
     for (const b of list.querySelectorAll(".tile:not([disabled])")) b.onclick = () => { location.hash = "/" + b.dataset.cat; };
   } else {
@@ -218,7 +229,7 @@ function render() {
     else {
       const groups = COLS.map(c => [c, ps.filter(p => p.series === c)]).concat([["", ps.filter(p => !COLS.includes(p.series))]]).filter(g => g[1].length);
       list.innerHTML = groups.map(([c, g]) => (c ? `<div class="sec"><b>${COLNAME[c]}</b><span>${esc(t(c))}</span></div>` : "") +
-        `<div class="row">` + g.map(p => `<button class="mini" data-id="${esc(p.id)}"><div class="tape"></div><div class="p"><img src="/products/${esc(p.id)}.jpg" alt="" loading="lazy"><b>${esc(p.color ? t(p.color) : p.name)}</b><em>${price(p.price)}</em></div></button>`).join("") + `</div>`).join("");
+        `<div class="row">` + g.map(p => `<button class="mini${p.cat === "postcard" ? " pc" : ""}" data-id="${esc(p.id)}"><div class="tape"></div><div class="p"><img src="/products/${esc(p.id)}.jpg" alt="" loading="lazy"><b>${esc(p.color ? t(p.color) : p.name)}</b><em>${price(p.price)}</em></div></button>`).join("") + `</div>`).join("");
       for (const b of list.querySelectorAll(".mini")) b.onclick = () => openItem(b.dataset.id);
     }
   }
@@ -232,6 +243,8 @@ function desc(p) { return [p.series ? t(p.series) : "", p.color ? t(p.color) : "
 const step1 = document.getElementById("step1"), step2 = document.getElementById("step2"), back2 = document.getElementById("back2");
 function fillItem() {
   const p = current;
+  document.querySelector(".big").classList.toggle("pc", p.cat === "postcard");
+  document.querySelector(".mini2").classList.toggle("pc", p.cat === "postcard");
   const two = (p.photos || 1) > 1; if (!two) side = 0;
   document.getElementById("pimg").src = `/products/${p.id}${side ? "_2" : ""}.jpg`;
   const pd = document.getElementById("pdots"); pd.hidden = !two;
@@ -259,8 +272,9 @@ function fillItem() {
 function fitPhoto() {
   const ph = document.querySelector(".ph"), im = document.getElementById("pimg");
   if (step1.hidden || !ph.clientHeight) return;
-  const h = Math.max(120, Math.min(ph.clientHeight - 18, (ph.clientWidth - 18) * 1.5));
-  im.style.height = h + "px"; im.style.width = (h / 1.5) + "px";
+  const r = im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.5, pad = current && current.cat === "postcard" ? 6 : 18;
+  const h = Math.max(120, Math.min(ph.clientHeight - pad, (ph.clientWidth - pad) * r));
+  im.style.aspectRatio = "auto"; im.style.height = h + "px"; im.style.width = (h / r) + "px";
 }
 addEventListener("resize", fitPhoto);
 function showStep(n) {
@@ -276,6 +290,7 @@ document.getElementById("toForm").onclick = () => showStep(2);
 const flip = () => { if ((current.photos || 1) > 1) { side = 1 - side; fillItem(); } };
 const pimgEl = document.getElementById("pimg"); let tx = null;
 pimgEl.onclick = flip;
+pimgEl.addEventListener("load", fitPhoto);
 pimgEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
 pimgEl.addEventListener("touchend", e => { if (tx !== null && Math.abs(e.changedTouches[0].clientX - tx) > 40) flip(); tx = null; });
 back2.onclick = () => showStep(1);
