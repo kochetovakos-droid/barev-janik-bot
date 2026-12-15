@@ -196,6 +196,32 @@ select#g-country{width:100%;-webkit-appearance:none;appearance:none;border:2px s
 #g-code{flex:0 0 auto;min-width:64px;display:flex;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:12px;background:#D9F813;box-shadow:3px 4px 0 var(--ink);font:700 17px "Futura PT",system-ui;color:var(--ink)}
 .modes{gap:12px!important}
 #wishBox,#photoBox{margin-top:16px}
+.promo{overflow-y:auto;padding:4px 8px 28px 2px}
+.promo .plate{position:relative;isolation:isolate;padding:18px 16px 20px;margin:4px 0 22px;color:var(--ink)}
+.promo .plate::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:8px;filter:url(#rough);background:var(--nzl),#FFFCF5;box-shadow:5px 6px 0 #0A1A55}
+.promo .plate.lime::before{background:var(--nz),#D9F813}
+.promo .kick{display:inline-block;font:700 12px "Futura PT","Noto Sans Armenian",system-ui;letter-spacing:.08em;text-transform:uppercase;background:#1433A2;color:#D9F813;padding:5px 10px;border-radius:20px}
+.promo .ph1{font:800 28px/1.06 "Futura PT","Noto Sans Armenian",system-ui;text-transform:uppercase;letter-spacing:.02em;margin:12px 0 8px}
+.promo h3{font:800 21px "Futura PT","Noto Sans Armenian",system-ui;text-transform:uppercase;letter-spacing:.03em;margin:0 0 10px}
+.promo p{font:400 17px/1.35 "Futura PT","Noto Sans Armenian",system-ui;margin:0}
+.promo .hero svg{display:block;width:100%;height:auto;margin:4px 0 12px}
+.pstep{display:flex;gap:14px;align-items:center;padding:12px 0}
+.pstep+.pstep{border-top:2px dashed rgba(10,26,85,.25)}
+.pstep svg{flex:0 0 84px;height:84px}
+.pstep b{display:block;font:700 18px/1.2 "Futura PT","Noto Sans Armenian",system-ui;margin-bottom:4px}
+.pstep>div>span{font:400 15px/1.35 "Futura PT","Noto Sans Armenian",system-ui}
+.promo .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#1433A2;color:#D9F813;font:700 14px "Futura PT";margin-right:6px;vertical-align:2px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fact{background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:3px 4px 0 var(--ink);padding:10px 12px}
+.fact b{display:block;font:800 17px "Futura PT","Noto Sans Armenian",system-ui}
+.fact span{font:400 13px/1.25 "Futura PT","Noto Sans Armenian",system-ui}
+.pprice{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 16px}
+.pprice b{font:800 38px "Futura PT";white-space:nowrap}
+.pprice span{font:500 14px/1.25 "Futura PT","Noto Sans Armenian",system-ui;text-align:right}
+.btn.dark{width:100%;padding:17px;font-size:19px;color:#D9F813!important}
+.btn.dark::before{background:var(--nz),#1433A2}
+.psmall{font:400 12px/1.3 "Futura PT","Noto Sans Armenian",system-ui;opacity:.75;margin-top:16px}
+.done{white-space:pre-line}
 .tright{display:flex;align-items:center;gap:8px}
 .record-toggle{position:relative;flex:none;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#151515;display:grid;place-items:center;cursor:pointer}
 .record-disc{position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 15deg,transparent 0 14%,#fff3 19%,transparent 23% 64%,#fff2 70%,transparent 75%),repeating-radial-gradient(circle,#252525 0 1px,#111 1px 3px)}
@@ -206,7 +232,7 @@ select#g-country{width:100%;-webkit-appearance:none;appearance:none;border:2px s
 </style></head>
 <body class="t-blue">
 <div class="lava" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter><filter id="edge" x="-8%" y="-25%" width="116%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="6"/></filter><filter id="cut"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter><filter id="edge" x="-8%" y="-25%" width="116%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceAlpha" in2="n" scale="10" xChannelSelector="R" yChannelSelector="G" result="a"/><feComposite in="SourceGraphic" in2="a" operator="in"/></filter></defs></svg>
 <canvas id="snow"></canvas>
 <div class="wrap">
   <div class="top">
@@ -232,7 +258,7 @@ select#g-country{width:100%;-webkit-appearance:none;appearance:none;border:2px s
           <div class="buy" id="buy1"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
           <div class="buy2" id="buy2" hidden>
             <button type="button" class="btn pink" id="forMe"><b><span data-t="forMe"></span><span id="pp1"></span></b></button>
-            <button type="button" class="btn chk" id="asGift"><b><span data-t="asGift"></span><span>3 000 ֏</span></b><small data-t="giftSub"></small></button>
+            <button type="button" class="btn chk" id="asGift"><b><span data-t="asGift"></span><span>→</span></b><small data-t="giftSub"></small></button>
           </div>
         </div>
       </div>
@@ -248,6 +274,22 @@ select#g-country{width:100%;-webkit-appearance:none;appearance:none;border:2px s
         <div class="msg" role="status"></div>
       </form>
       <div class="done" hidden data-t="done"></div>
+    </div>
+    <div class="step promo" id="step4" hidden>
+      <div class="plate hero"><span class="kick" data-t="pKick"></span><h2 class="ph1" data-t="pH1"></h2><svg viewBox="0 0 340 210" filter="url(#cut)" aria-hidden="true"><circle cx="262" cy="128" r="66" fill="#1433A2"/><path d="M215 95c18-8 30 6 44 0s20-22 38-12c10 6 4 22-8 26-16 6-10 22-26 26-20 5-30-6-44-14-8-5-14-22-4-26z" fill="#067B35"/><path d="M232 160c14-4 26 4 38-2 10-5 24-2 26 8-14 18-40 26-64 6z" fill="#067B35"/><path d="M196 128a66 66 0 0 1 132 0" fill="none" stroke="#D9F813" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><path d="M285 70c-10 0-17 7-17 16 0 12 17 28 17 28s17-16 17-28c0-9-7-16-17-16z" fill="#F4729E" stroke="#0A1A55" stroke-width="3"/><circle cx="285" cy="86" r="6" fill="#FFFCF5"/><path d="M40 150C80 60 170 40 250 62" fill="none" stroke="#0A1A55" stroke-width="3" stroke-dasharray="7 8" stroke-linecap="round"/><path d="M8 196l40-58 16 18 18-28 40 68z" fill="#FFFCF5" stroke="#0A1A55" stroke-width="3" stroke-linejoin="round"/><path d="M38 152l10-14 8 9 6-9 7 10-9 6-6-5-8 7z" fill="#BB84EF"/><g transform="translate(120 46) rotate(-14)"><rect x="0" y="0" width="78" height="52" rx="3" fill="#FFFCF5" stroke="#0A1A55" stroke-width="3"/><path d="M0 2l39 28 39-28" fill="none" stroke="#0A1A55" stroke-width="3" stroke-linejoin="round"/><rect x="54" y="6" width="16" height="18" fill="#F4729E" stroke="#0A1A55" stroke-width="2"/><path d="M14 -16c6 4 12 4 18 0M22 -26c6 4 12 4 18 0" fill="none" stroke="#D9F813" stroke-width="4" stroke-linecap="round"/></g><path d="M100 30c-6-10-20-4-14 8l14 12 14-12c6-12-8-18-14-8z" fill="#F4729E" stroke="#0A1A55" stroke-width="2.5"/></svg><p data-t="pLead"></p></div>
+      <div class="plate"><h3 data-t="pHow"></h3>
+        <div class="pstep"><svg viewBox="0 0 92 92" filter="url(#cut)" aria-hidden="true"><rect x="16" y="10" width="52" height="72" fill="#1433A2" stroke="#0A1A55" stroke-width="3" transform="rotate(-6 46 46)"/><text x="23" y="62" font-family="Futura PT" font-weight="800" font-size="10.5" fill="#D9F813" transform="rotate(-6 46 46)">BAREV,</text><text x="23" y="75" font-family="Futura PT" font-weight="800" font-size="10.5" fill="#D9F813" transform="rotate(-6 46 46)">JANIK</text><rect x="30" y="4" width="30" height="10" fill="#D9F813" transform="rotate(-10 46 10)"/><rect x="58" y="22" width="30" height="44" fill="#F4729E" stroke="#0A1A55" stroke-width="3" transform="rotate(10 72 44)"/></svg><div><b><span class="n">1</span><span data-t="s1t"></span></b><span data-t="s1d"></span></div></div>
+        <div class="pstep"><svg viewBox="0 0 92 92" filter="url(#cut)" aria-hidden="true"><rect x="6" y="16" width="70" height="60" fill="#FFFCF5" stroke="#0A1A55" stroke-width="3"/><path d="M14 34c6-6 10 4 16-2s10 4 16-2 8 2 12 0M14 48c8-6 12 4 18-2s10 4 16-2M14 62c6-4 10 2 14-1" fill="none" stroke="#1433A2" stroke-width="3" stroke-linecap="round"/><g transform="rotate(35 70 40)"><rect x="64" y="6" width="12" height="56" rx="3" fill="#D9F813" stroke="#0A1A55" stroke-width="3"/><path d="M64 62l6 14 6-14z" fill="#0A1A55"/></g></svg><div><b><span class="n">2</span><span data-t="s2t"></span></b><span data-t="s2d"></span></div></div>
+        <div class="pstep"><svg viewBox="0 0 92 92" filter="url(#cut)" aria-hidden="true"><rect x="8" y="26" width="64" height="44" fill="#FFFCF5" stroke="#0A1A55" stroke-width="3"/><path d="M8 28l32 22 32-22" fill="none" stroke="#0A1A55" stroke-width="3"/><rect x="50" y="32" width="14" height="16" fill="#F4729E" stroke="#0A1A55" stroke-width="2"/><path d="M60 20c10-14 24-10 28-2" fill="none" stroke="#0A1A55" stroke-width="2.5" stroke-dasharray="4 5"/><path d="M80 6l10 10-14 2z" fill="#1433A2"/><circle cx="22" cy="78" r="9" fill="#067B35" stroke="#0A1A55" stroke-width="2.5"/></svg><div><b><span class="n">3</span><span data-t="s3t"></span></b><span data-t="s3d"></span></div></div>
+      </div>
+      <div class="plate lime"><h3 data-t="pCareT"></h3><p data-t="pCare"></p></div>
+      <div class="plate"><div class="facts">
+        <div class="fact"><b data-t="f1b"></b><span data-t="f1s"></span></div><div class="fact"><b data-t="f2b"></b><span data-t="f2s"></span></div>
+        <div class="fact"><b data-t="f3b"></b><span data-t="f3s"></span></div><div class="fact"><b data-t="f4b"></b><span data-t="f4s"></span></div>
+      </div></div>
+      <div class="plate"><div class="pprice"><b>3 000 ֏</b><span data-t="pPriceNote"></span></div>
+        <button type="button" class="btn dark" id="toGift" data-t="pCta"></button>
+        <div class="psmall" data-t="pSmall"></div></div>
     </div>
     <div class="step" id="step3" hidden>
       <form class="gform" id="gform" novalidate>
@@ -303,9 +345,33 @@ const T = {
   fail:["Could not send. Please try again or call us.","Не получилось отправить. Попробуйте ещё раз или позвоните нам.","Չհաջողվեց ուղարկել։ Փորձեք նորից կամ զանգահարեք մեզ։"],
   done:["Thank you! Your order has been sent. We will contact you.","Спасибо! Заказ отправлен. Мы свяжемся с вами.","Շնորհակալություն։ Պատվերն ուղարկված է։ Մենք կկապվենք ձեզ հետ։"],
   credit:["Site by Anasu Studio","Сайт сделан в Anasu Studio","Կայքը՝ Anasu Studio"],
-  forMe:["For yourself","Для себя","Ձեզ համար"], asGift:["Send as a gift","Отправить в подарок","Ուղարկել նվեր"],
-  giftSub:["we post it anywhere in the world · stamp and handwriting included","отправим в любую страну · марка и подпись от руки включены","կուղարկենք աշխարհի ցանկացած երկիր · նամականիշը և ձեռագիր մակագրությունը ներառված են"],
-  giftTitle:["Send as a gift","Отправить в подарок","Ուղարկել նվեր"],
+  orderNo:["Order", "Номер заказа", "Պատվերի համարը"],
+  pKick:["A gift from Yerevan", "Подарок из Еревана", "Նվեր Երևանից"],
+  pH1:["A postcard from Yerevan, straight into the hands of someone you love", "Открытка из Еревана прямо в руки тем, кого любите", "Բացիկ Երևանից՝ ուղիղ սիրելիների ձեռքը"],
+  pLead:["We'll handwrite your message, add the stamp, and mail it to your loved ones anywhere in the world.", "Мы подпишем открытку от руки, наклеим марку и отправим её вашим близким в любую страну мира.", "Մենք ձեռքով կգրենք ձեր մաղթանքը, կփակցնենք նամականիշը և բացիկը կուղարկենք ձեր հարազատներին աշխարհի ցանկացած երկիր։"],
+  pHow:["How it works", "Как это работает", "Ինչպես է դա աշխատում"],
+  s1t:["Pick a postcard", "Выберите открытку", "Ընտրեք բացիկը"],
+  s1d:["Any card from our catalog. Every one is made in Yerevan.", "Любую из нашего каталога: все сделаны в Ереване.", "Ցանկացածը մեր կատալոգից․ բոլորը պատրաստված են Երևանում։"],
+  s2t:["Add your message", "Добавьте пожелание", "Ավելացրեք մաղթանքը"],
+  s2d:["We'll handwrite it for you, or print your own handwriting from a photo.", "Мы напишем его от руки за вас или напечатаем ваш почерк с фото.", "Մենք այն ձեռքով կգրենք ձեր փոխարեն կամ կտպենք ձեր ձեռագիրը լուսանկարից։"],
+  s3t:["We mail it anywhere", "Мы отправим в любую страну", "Կուղարկենք ցանկացած երկիր"],
+  s3d:["Postage is included. We mail it within 2 business days and send you a photo from the post office.", "Марка уже включена. Отправим в течение 2 рабочих дней и пришлём вам фото с почты.", "Նամականիշը ներառված է։ Կուղարկենք 2 աշխատանքային օրվա ընթացքում, իսկ ձեզ կուղարկենք լուսանկար փոստից։"],
+  pCareT:["Care you can hold", "Забота, которую можно потрогать", "Հոգատարություն, որը կարելի է շոշափել"],
+  pCare:["Say happy holidays, say “I miss you,” or just say “Barev, janik!” A text gets scrolled past. A postcard from Yerevan ends up on the shelf.", "Поздравьте с праздником, скажите «скучаю» или просто «Барев, джаник!». Сообщение в телефоне пролистают, а открытку из Еревана поставят на полку.", "Շնորհավորեք տոնը, ասեք «կարոտում եմ» կամ պարզապես «Բարև, ջանիկ»։ Հեռախոսի հաղորդագրությունը կթերթեն, իսկ Երևանից եկած բացիկը կդնեն դարակին։"],
+  f1b:["2-4 weeks", "2-4 недели", "2-4 շաբաթ"],
+  f1s:["typical mail time worldwide", "обычно идёт письмо по миру", "սովորաբար նամակն այդքան է գնում"],
+  f2b:["2 business days", "2 рабочих дня", "2 աշխատանքային օր"],
+  f2s:["and your card is at the post office", "и открытка уже на почте", "և բացիկն արդեն փոստում է"],
+  f3b:["Any country", "Любая страна", "Ցանկացած երկիր"],
+  f3s:["write the address in English", "адрес пишите латиницей", "հասցեն գրեք լատինատառ"],
+  f4b:["Post office photo", "Фото с почты", "Լուսանկար փոստից"],
+  f4s:["sent once it's mailed", "пришлём, когда отправим", "կուղարկենք, երբ առաքենք"],
+  pPriceNote:["postcard, handwritten message, postage and mailing", "открытка, подпись от руки, марка и отправка", "բացիկ, ձեռագիր մաղթանք, նամականիշ և առաքում"],
+  pCta:["Order for 3 000 ֏ →", "Оформить за 3 000 ֏ →", "Պատվիրել 3 000 ֏ →"],
+  pSmall:["Delivery time depends on the postal service in the recipient's country.", "Срок в пути зависит от почты страны получателя.", "Առաքման ժամկետը կախված է ստացողի երկրի փոստից։"],
+  forMe:["For yourself","Для себя","Ձեզ համար"], asGift:["Send a barev","Отправить барев","Ուղարկել բարև"],
+  giftSub:["we mail it anywhere in the world · postage and handwriting included","отправим в любую страну · марка и подпись от руки включены","կուղարկենք աշխարհի ցանկացած երկիր · նամականիշը և ձեռագիր մակագրությունը ներառված են"],
+  giftTitle:["Send a barev","Отправить барев","Ուղարկել բարև"],
   latinNote:["Write the address in English (Latin letters): this is how we will write it on the postcard.","Адрес пишите латиницей, по-английски: так мы напишем его на открытке.","Հասցեն գրեք լատինատառ, անգլերենով. այդպես էլ այն կգրենք բացիկի վրա։"],
   first:["First name","Имя","Անուն"], last:["Last name","Фамилия","Ազգանուն"], country:["Country","Страна","Երկիր"],
   city:["City","Город","Քաղաք"], region:["Region / state","Область / штат","Մարզ / նահանգ"],
@@ -318,7 +384,7 @@ const T = {
   needAddr:["Please fill in first and last name, country, city, street and ZIP.","Заполните имя, фамилию, страну, город, улицу и индекс.","Լրացրեք անունը, ազգանունը, երկիրը, քաղաքը, փողոցը և ինդեքսը։"],
   needLatin:["Please write the address in Latin letters.","Пишите адрес латиницей.","Հասցեն գրեք լատինատառ։"],
   needWish:["Write the wish or upload a photo.","Напишите пожелание или пришлите фото.","Գրեք մաղթանքը կամ ուղարկեք լուսանկար։"],
-  giftDone:["Thank you! Your order is in. We will contact you about payment and post the card within 2 working days.","Спасибо! Заказ принят. Мы свяжемся с вами для оплаты и отправим открытку в течение 2 рабочих дней.","Շնորհակալություն։ Պատվերն ընդունված է։ Կկապվենք ձեզ հետ վճարման համար և բացիկը կուղարկենք 2 աշխատանքային օրվա ընթացքում։"],
+  giftDone:["Thank you! Your order is in. We'll reach out about payment and mail the card within 2 business days.","Спасибо! Заказ принят. Мы свяжемся с вами для оплаты и отправим открытку в течение 2 рабочих дней.","Շնորհակալություն։ Պատվերն ընդունված է։ Կկապվենք ձեզ հետ վճարման համար և բացիկը կուղարկենք 2 աշխատանքային օրվա ընթացքում։"],
   empty:["Nothing here yet. Come back soon!","Здесь пока пусто. Загляните чуть позже!","Այստեղ դեռ դատարկ է։ Այցելեք մի փոքր ուշ։"]
 };
 const CATS = ["tshirt","longsleeve","hoodie","tote","postcard"];
@@ -428,8 +494,10 @@ function fitPhoto() {
   im.style.aspectRatio = "auto"; im.style.height = h + "px"; im.style.width = (h / r) + "px";
 }
 addEventListener("resize", fitPhoto);
+let curStep = 1;
 function showStep(n) {
   const step3 = document.getElementById("step3");
+  curStep = n; document.getElementById("step4").hidden = n !== 4; if (n === 4) document.getElementById("step4").scrollTop = 0;
   step1.hidden = n !== 1; step2.hidden = n !== 2; step3.hidden = n !== 3; back2.hidden = n === 1;
   if (n === 3) { document.getElementById("gform").hidden = false; document.getElementById("gdone").hidden = true; document.getElementById("gmsg").textContent = ""; }
   if (n === 2) { form.hidden = false; step2.querySelector(".done").hidden = true; msg.textContent = ""; }
@@ -441,7 +509,8 @@ function openItem(id) {
 }
 document.getElementById("toForm").onclick = () => showStep(2);
 document.getElementById("forMe").onclick = () => showStep(2);
-document.getElementById("asGift").onclick = () => showStep(3);
+document.getElementById("asGift").onclick = () => showStep(4);
+document.getElementById("toGift").onclick = () => showStep(3);
 const COUNTRIES_TOP = [["Armenia", 374], ["Russia", 7], ["Georgia", 995], ["Ukraine", 380], ["Kazakhstan", 7], ["United States", 1], ["Germany", 49], ["France", 33], ["United Kingdom", 44]];
 const COUNTRIES = [["Afghanistan",93],["Albania",355],["Algeria",213],["American Samoa",1],["Andorra",376],["Angola",244],["Anguilla",1],["Antigua and Barbuda",1],["Argentina",54],["Armenia",374],["Aruba",297],["Australia",61],["Austria",43],["Azerbaijan",994],["Bahamas",1],["Bahrain",973],["Bangladesh",880],["Barbados",1],["Belarus",375],["Belgium",32],["Belize",501],["Benin",229],["Bermuda",1],["Bhutan",975],["Bolivia",591],["Bonaire, Sint Eustatius and Saba",599],["Bosnia and Herzegovina",387],["Botswana",267],["Brazil",55],["British Indian Ocean Territory",246],["Brunei",673],["Bulgaria",359],["Burkina Faso",226],["Burundi",257],["Cabo Verde",238],["Cambodia",855],["Cameroon",237],["Canada",1],["Cayman Islands",1],["Central African Republic",236],["Chad",235],["Chile",56],["China",86],["Christmas Island",61],["Cocos (Keeling) Islands",61],["Colombia",57],["Comoros",269],["Congo",242],["Cook Islands",682],["Costa Rica",506],["Croatia",385],["Cuba",53],["Curaçao",599],["Cyprus",357],["Czechia",420],["Côte d'Ivoire",225],["DR Congo",243],["Denmark",45],["Djibouti",253],["Dominica",1],["Dominican Republic",1],["Ecuador",593],["Egypt",20],["El Salvador",503],["Equatorial Guinea",240],["Eritrea",291],["Estonia",372],["Eswatini",268],["Ethiopia",251],["Falkland Islands (Malvinas)",500],["Faroe Islands",298],["Fiji",679],["Finland",358],["France",33],["French Guiana",594],["French Polynesia",689],["Gabon",241],["Gambia",220],["Georgia",995],["Germany",49],["Ghana",233],["Gibraltar",350],["Greece",30],["Greenland",299],["Grenada",1],["Guadeloupe",590],["Guam",1],["Guatemala",502],["Guernsey",44],["Guinea",224],["Guinea-Bissau",245],["Guyana",592],["Haiti",509],["Honduras",504],["Hong Kong",852],["Hungary",36],["Iceland",354],["India",91],["Indonesia",62],["Iran",98],["Iraq",964],["Ireland",353],["Isle of Man",44],["Israel",972],["Italy",39],["Jamaica",1],["Japan",81],["Jersey",44],["Jordan",962],["Kazakhstan",7],["Kenya",254],["Kiribati",686],["Kuwait",965],["Kyrgyzstan",996],["Laos",856],["Latvia",371],["Lebanon",961],["Lesotho",266],["Liberia",231],["Libya",218],["Liechtenstein",423],["Lithuania",370],["Luxembourg",352],["Macao",853],["Madagascar",261],["Malawi",265],["Malaysia",60],["Maldives",960],["Mali",223],["Malta",356],["Marshall Islands",692],["Martinique",596],["Mauritania",222],["Mauritius",230],["Mayotte",262],["Mexico",52],["Micronesia",691],["Moldova",373],["Monaco",377],["Mongolia",976],["Montenegro",382],["Montserrat",1],["Morocco",212],["Mozambique",258],["Myanmar",95],["Namibia",264],["Nauru",674],["Nepal",977],["Netherlands",31],["New Caledonia",687],["New Zealand",64],["Nicaragua",505],["Niger",227],["Nigeria",234],["Niue",683],["Norfolk Island",672],["North Korea",850],["North Macedonia",389],["Northern Mariana Islands",1],["Norway",47],["Oman",968],["Pakistan",92],["Palau",680],["Palestine",970],["Panama",507],["Papua New Guinea",675],["Paraguay",595],["Peru",51],["Philippines",63],["Poland",48],["Portugal",351],["Puerto Rico",1],["Qatar",974],["Romania",40],["Russia",7],["Rwanda",250],["Réunion",262],["Saint Barthélemy",590],["Saint Helena, Ascension and Tristan da Cunha",290],["Saint Kitts and Nevis",1],["Saint Lucia",1],["Saint Martin (French part)",590],["Saint Pierre and Miquelon",508],["Saint Vincent and the Grenadines",1],["Samoa",685],["San Marino",378],["Sao Tome and Principe",239],["Saudi Arabia",966],["Senegal",221],["Serbia",381],["Seychelles",248],["Sierra Leone",232],["Singapore",65],["Sint Maarten (Dutch part)",1],["Slovakia",421],["Slovenia",386],["Solomon Islands",677],["Somalia",252],["South Africa",27],["South Korea",82],["South Sudan",211],["Spain",34],["Sri Lanka",94],["Sudan",249],["Suriname",597],["Svalbard and Jan Mayen",47],["Sweden",46],["Switzerland",41],["Syria",963],["Taiwan",886],["Tajikistan",992],["Tanzania",255],["Thailand",66],["Timor-Leste",670],["Togo",228],["Tokelau",690],["Tonga",676],["Trinidad and Tobago",1],["Tunisia",216],["Turkmenistan",993],["Turks and Caicos Islands",1],["Tuvalu",688],["Türkiye",90],["Uganda",256],["Ukraine",380],["United Arab Emirates",971],["United Kingdom",44],["United States",1],["Uruguay",598],["Uzbekistan",998],["Vanuatu",678],["Vatican City",39],["Venezuela",58],["Vietnam",84],["Virgin Islands, British",1],["Virgin Islands, U.S.",1],["Wallis and Futuna",681],["Western Sahara",212],["Yemen",967],["Zambia",260],["Zimbabwe",263],["Åland Islands",358]];
 let gmode = "write";
@@ -467,7 +536,7 @@ document.getElementById("gform").onsubmit = async e => {
     const r = await fetch("/api/order", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({id: current.id, name, phone, lang, gift: g})});
     const d = await r.json().catch(() => ({}));
     if (!d.ok) throw 0;
-    e.target.hidden = true; document.getElementById("gdone").hidden = false;
+    e.target.hidden = true; const gd = document.getElementById("gdone"); gd.hidden = false; if (d.no) gd.textContent = t("giftDone") + "\n" + t("orderNo") + " " + d.no;
   } catch { gm.textContent = t("fail"); }
   send.disabled = false;
 };
@@ -477,7 +546,7 @@ pimgEl.onclick = flip;
 pimgEl.addEventListener("load", fitPhoto);
 pimgEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
 pimgEl.addEventListener("touchend", e => { if (tx !== null && Math.abs(e.changedTouches[0].clientX - tx) > 40) flip(); tx = null; });
-back2.onclick = () => showStep(1);
+back2.onclick = () => showStep(curStep === 3 ? 4 : 1);
 sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
 form.onsubmit = async e => {
   e.preventDefault();
@@ -491,7 +560,7 @@ form.onsubmit = async e => {
       body: JSON.stringify({id: current.id, name, phone, size, note: "", lang, color: current.color ? T[current.color][1] : ""})});
     const d = await r.json().catch(() => ({}));
     if (!d.ok) throw 0;
-    form.hidden = true; step2.querySelector(".done").hidden = false;
+    form.hidden = true; const dn = step2.querySelector(".done"); dn.hidden = false; if (d.no) dn.textContent = t("done") + "\n" + t("orderNo") + " " + d.no;
   } catch { msg.textContent = t("fail"); }
   send.disabled = false;
 };
