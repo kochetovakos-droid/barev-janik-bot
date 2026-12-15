@@ -34,7 +34,7 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .lead{margin:0 0 16px;font:500 17px/1.3 "Futura PT","Noto Sans Armenian",system-ui;text-align:left}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .tile{position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:24px 11px 12px;box-shadow:5px 6px 0 var(--ink)}
-.tile .p{background:#fff;padding:8px;box-shadow:3px 4px 0 var(--ink)}
+.tile .p{background:#fff;padding:3px;box-shadow:3px 4px 0 var(--ink)}
 .tile img,.tile .soon{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
 .soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT","Noto Sans Armenian",system-ui}
 .tile b{display:block;font:800 17px "Futura PT","Noto Sans Armenian",system-ui;margin-top:8px}
@@ -52,16 +52,18 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .mini.pc .tape{top:16px}
 .mini.pc img{aspect-ratio:105/148}
 .mini.pc b,.mini.pc em{color:var(--on)}
-.tile.pc img{object-position:bottom}
+.tile.pc img{object-fit:contain}
+@media(max-width:520px){.cats>.tile.pc:last-child:nth-child(odd) .tape{left:calc(11px + 19%)}}
+.mini.pc b,.mini.pc em{padding:0}
 .sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;text-align:left}
 .sec b{font:800 26px "Futura PT","Noto Sans Armenian",system-ui}.sec span{font:500 15px "Futura PT","Noto Sans Armenian",system-ui;opacity:.75}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px 2px;margin-right:-16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);border-radius:16px;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
-.mini .p{background:#fff;padding:7px 7px 9px;box-shadow:3px 4px 0 var(--ink)}
+.mini .p{background:#fff;padding:3px 3px 8px;box-shadow:3px 4px 0 var(--ink)}
 .mini img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2d4a36}
-.mini b{display:block;font:800 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px}
-.mini em{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal}
+.mini b{display:block;font:800 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px;padding:0 5px}
+.mini em{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;padding:0 5px}
 .mini .tape{width:48px;margin-left:-24px;top:9px;height:14px}
 .empty{font:500 17px "Futura PT","Noto Sans Armenian",system-ui;padding:20px 0}
 .sheet{position:fixed;inset:0;background:var(--nz),#F7F3EA;display:flex;justify-content:center;z-index:9}
@@ -76,7 +78,7 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .big .tape{width:84px;margin-left:-42px;top:16px;height:20px}
 .ph{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
 .ph{align-items:center}
-.ph .p{position:relative;background:#fff;padding:9px;box-shadow:4px 5px 0 var(--ink)}
+.ph .p{position:relative;background:#fff;padding:3px;box-shadow:4px 5px 0 var(--ink)}
 .pdots{position:absolute;left:20px;bottom:20px;display:flex;gap:7px}
 .pdots[hidden]{display:none}
 .pdots i{width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
@@ -93,7 +95,7 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4
 .btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT","Noto Sans Armenian",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translate(3px,4px);box-shadow:none}
 .mini2{display:flex;gap:14px;align-items:center;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:12px;box-shadow:4px 5px 0 var(--ink);margin-top:4px}
-.mini2 .p{background:#fff;padding:5px;box-shadow:3px 4px 0 var(--ink);flex:0 0 auto}
+.mini2 .p{background:#fff;padding:3px;box-shadow:3px 4px 0 var(--ink);flex:0 0 auto}
 .mini2 img{display:block;width:72px;aspect-ratio:2/3;object-fit:cover}
 .mini2 b{display:block;font:800 16px/1.2 "Futura PT","Noto Sans Armenian",system-ui}
 .mini2 span{display:block;font:500 13px/1.3 "Futura PT","Noto Sans Armenian",system-ui;opacity:.85;margin-top:3px}
@@ -196,6 +198,7 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const price = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ֏";
 
 let items = [], current = null, size = "", side = 0;
+const IV = "2";
 function norm(p) {
   const s = {bright:"poster", knit:"sweater"}[p.series] || p.series || "";
   const cat = p.cat || (s || p.color ? "tshirt" : "");
@@ -218,7 +221,7 @@ function render() {
       const ps = items.filter(p => p.cat === c), cover = ps[0];
       const ncol = new Set(ps.map(p => p.series).filter(Boolean)).size;
       const info = !ps.length ? t("soon") : ncol > 1 ? `${ncol} ${t("cols")}` : `${ps.length} ${t("items")}`;
-      return `<button class="tile${c === "postcard" ? " pc" : ""}" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
+      return `<button class="tile${c === "postcard" ? " pc" : ""}" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg?v=${IV}" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
     }).join("") + `</div>`;
     for (const b of list.querySelectorAll(".tile:not([disabled])")) b.onclick = () => { location.hash = "/" + b.dataset.cat; };
   } else {
@@ -229,7 +232,7 @@ function render() {
     else {
       const groups = COLS.map(c => [c, ps.filter(p => p.series === c)]).concat([["", ps.filter(p => !COLS.includes(p.series))]]).filter(g => g[1].length);
       list.innerHTML = groups.map(([c, g]) => (c ? `<div class="sec"><b>${COLNAME[c]}</b><span>${esc(t(c))}</span></div>` : "") +
-        `<div class="row">` + g.map(p => `<button class="mini${p.cat === "postcard" ? " pc" : ""}" data-id="${esc(p.id)}"><div class="tape"></div><div class="p"><img src="/products/${esc(p.id)}.jpg" alt="" loading="lazy"><b>${esc(p.color ? t(p.color) : p.name)}</b><em>${price(p.price)}</em></div></button>`).join("") + `</div>`).join("");
+        `<div class="row">` + g.map(p => `<button class="mini${p.cat === "postcard" ? " pc" : ""}" data-id="${esc(p.id)}"><div class="tape"></div><div class="p"><img src="/products/${esc(p.id)}.jpg?v=${IV}" alt="" loading="lazy"><b>${esc(p.color ? t(p.color) : p.name)}</b><em>${price(p.price)}</em></div></button>`).join("") + `</div>`).join("");
       for (const b of list.querySelectorAll(".mini")) b.onclick = () => openItem(b.dataset.id);
     }
   }
@@ -246,7 +249,7 @@ function fillItem() {
   document.querySelector(".big").classList.toggle("pc", p.cat === "postcard");
   document.querySelector(".mini2").classList.toggle("pc", p.cat === "postcard");
   const two = (p.photos || 1) > 1; if (!two) side = 0;
-  document.getElementById("pimg").src = `/products/${p.id}${side ? "_2" : ""}.jpg`;
+  document.getElementById("pimg").src = `/products/${p.id}${side ? "_2" : ""}.jpg?v=${IV}`;
   const pd = document.getElementById("pdots"); pd.hidden = !two;
   pd.children[0].className = side ? "" : "on"; pd.children[1].className = side ? "on" : "";
   document.getElementById("ps").textContent = title(p);
@@ -258,7 +261,7 @@ function fillItem() {
   dots.hidden = sibs.length < 2;
   dots.innerHTML = sibs.map(x => `<button type="button" data-id="${esc(x.id)}" aria-label="${esc(t(x.color))}" aria-pressed="${x.id === p.id}" style="background:${HEX[x.color] || "#ccc"}"></button>`).join("");
   for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); size = ""; side = 0; fillItem(); };
-  document.getElementById("pimg2").src = `/products/${p.id}.jpg`;
+  document.getElementById("pimg2").src = `/products/${p.id}.jpg?v=${IV}`;
   document.getElementById("ps2").textContent = title(p);
   document.getElementById("pcol2").textContent = desc(p);
   document.getElementById("pp2").textContent = price(p.price);
@@ -272,7 +275,7 @@ function fillItem() {
 function fitPhoto() {
   const ph = document.querySelector(".ph"), im = document.getElementById("pimg");
   if (step1.hidden || !ph.clientHeight) return;
-  const r = im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.5, pad = current && current.cat === "postcard" ? 6 : 18;
+  const r = im.naturalWidth ? im.naturalHeight / im.naturalWidth : 1.5, pad = 6;
   const h = Math.max(120, Math.min(ph.clientHeight - pad, (ph.clientWidth - pad) * r));
   im.style.aspectRatio = "auto"; im.style.height = h + "px"; im.style.width = (h / r) + "px";
 }
