@@ -1,5 +1,5 @@
 """BAREV, JANIK: postcard bot + call page. One process: Telegram polling + web server."""
-import os, json, asyncio, io, time, uuid, shutil
+import os, json, asyncio, io, time, uuid, shutil, re, base64
 from pathlib import Path
 
 import qrcode
@@ -233,7 +233,15 @@ async def catalog_page(request):
 
 
 async def font(request):
-    return web.FileResponse(BASE / request.match_info["name"], headers={"Content-Type": "font/otf", "Cache-Control": "public, max-age=604800"})
+    name = request.match_info["name"]
+    f = BASE / name
+    if not f.exists():
+        f = DATA / name
+        if not f.exists():
+            w = {"Book.otf": "400", "Demi.otf": "700"}[name]
+            m = re.search(r"base64,([A-Za-z0-9+/=]+)\)[^}]*font-weight:" + w, (BASE / "page.html").read_text())
+            f.write_bytes(base64.b64decode(m.group(1)))
+    return web.FileResponse(f, headers={"Content-Type": "font/otf", "Cache-Control": "public, max-age=604800"})
 
 
 def og_image():
@@ -276,7 +284,7 @@ async def main():
     app.router.add_post("/api/page-actions", postcard_stats.web_action)
     app.router.add_get("/catalog", catalog_page)
     app.router.add_get("/og.png", og)
-    app.router.add_get(r"/fonts/{name:(?:Heavy|Medium)\.otf}", font)
+    app.router.add_get(r"/fonts/{name:(?:Heavy|Medium|Book|Demi)\.otf}", font)
     catalog.routes(app)
     game.routes(app)
     tree.routes(app)
