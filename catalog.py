@@ -36,19 +36,23 @@ class Catalog:
 
     def seed(self):
         """Postcards Poster (blue, green, lilac): drawn here once, front + back, so they need no upload."""
-        mark = self.dir / ".seeded_postcards"
+        mark = self.dir / ".seeded_postcards2"
         if mark.exists():
             return
+        first = not (self.dir / ".seeded_postcards").exists()
         items = self.load(); have = {p["id"] for p in items}
         for color, (bg, acc) in SEED_COLORS.items():
             pid = "pc" + color
-            if pid in have:
+            if pid in have or not first:
+                if pid in have:  # redraw: the card itself, no background
+                    card_jpg(front_card(bg, acc), self.dir / f"{pid}.jpg")
+                    card_jpg(back_card(bg, acc, color), self.dir / f"{pid}_2.jpg")
                 continue
-            framed(front_card(bg, acc)).save(self.dir / f"{pid}.jpg", quality=90)
-            framed(back_card(bg, acc, color)).save(self.dir / f"{pid}_2.jpg", quality=90)
+            card_jpg(front_card(bg, acc), self.dir / f"{pid}.jpg")
+            card_jpg(back_card(bg, acc, color), self.dir / f"{pid}_2.jpg")
             items.append({"id": pid, "name": f"Открытка, коллекция Poster, {COLORS[color]}", "price": PRICES["postcard"],
                           "sizes": [], "colors": [], "note": "", "cat": "postcard", "series": "poster", "color": color, "photos": 2})
-        self.save(items); mark.write_text("1")
+        self.save(items); mark.write_text("1"); (self.dir / ".seeded_postcards").write_text("1")
 
     def load(self):
         items = json.loads(self.db.read_text()) if self.db.exists() else []
@@ -206,6 +210,10 @@ def back_card(bg, acc, color, w=1240, h=1748):
     d.text((qx, qy + 324), "Someone in Yerevan", font=cap, fill=col)
     d.text((qx, qy + 364), "is calling you", font=cap, fill=col)
     return im
+
+
+def card_jpg(card, path):
+    card.resize((900, round(900 * card.height / card.width)), Image.LANCZOS).save(path, quality=90)
 
 
 def framed(card, W=1200, H=1800):
