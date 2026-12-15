@@ -50,14 +50,14 @@ h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;text-transform:
 .mini.pc,.tile.pc,.big.pc,.mini2.pc{background:none!important;box-shadow:none!important;color:#fff!important}
 .t2,.tape{display:none!important}
 .p{position:relative}
-.p::before{content:"";position:absolute;left:50%;top:-10px;width:60px;height:19px;margin-left:-30px;z-index:3;pointer-events:none;opacity:.86;transform:rotate(-3deg);
-  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.10) 0 1px,transparent 1px 7px),var(--nz),var(--acc);
+.p::before{content:"";position:absolute;left:50%;top:-10px;width:60px;height:19px;margin-left:-30px;z-index:3;pointer-events:none;opacity:1;transform:rotate(-3deg);
+  background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,.08) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.12)),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,rgba(10,26,85,.13) 1px 2.5px,transparent 2.5px 4px),var(--nz),var(--acc);
   clip-path:polygon(0 4%,4% 0,96% 3%,100% 10%,97% 22%,100% 34%,96% 47%,100% 60%,97% 73%,100% 86%,96% 100%,3% 97%,0 86%,3% 72%,0 59%,4% 46%,0 33%,3% 20%)}
 .mini:nth-child(even) .p::before,.tile:nth-child(even) .p::before{transform:rotate(2.5deg)}
 .mini .p::before{width:52px;height:17px;margin-left:-26px;top:-9px}
 .ph .p::before{width:84px;height:24px;margin-left:-42px;top:-12px}
 .mini2 .p::before{display:none}
-.pc .p::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.1)),repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 1px,transparent 1px 7px),var(--nz),#D9F813;opacity:.86}
+.pc .p::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.1) 35%,rgba(0,0,0,0) 60%,rgba(10,26,85,.1)),repeating-linear-gradient(90deg,rgba(255,255,255,.35) 0 1px,rgba(10,26,85,.13) 1px 2.5px,transparent 2.5px 4px),var(--nz),#D9F813;opacity:1}
 .big.pc>.tape{display:none}
 .big.pc .t2{display:block;top:-8px}
 .mini.pc .tape{top:16px}
@@ -338,7 +338,8 @@ function render() {
     list.innerHTML = `<div class="cats">` + CATS.map(c => {
       const ps = items.filter(p => p.cat === c), cover = ps[0];
       const ncol = new Set(ps.map(p => p.series).filter(Boolean)).size;
-      const info = !ps.length ? t("soon") : ncol > 1 ? `${ncol} ${t("cols")}` : `${ps.length} ${t("items")}`;
+      const pl = (n, f) => { const L = {en: n === 1 ? f[0] : f[1], ru: n % 10 === 1 && n % 100 !== 11 ? f[2] : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? f[3] : f[4], hy: f[5]}; return n + " " + (L[lang] || f[1]); };
+      const info = !ps.length ? t("soon") : ncol > 1 ? pl(ncol, ["collection", "collections", "коллекция", "коллекции", "коллекций", "հավաքածու"]) : pl(ps.length, ["item", "items", "вещь", "вещи", "вещей", "իր"]);
       return `<button class="tile${c === "postcard" ? " pc" : ""}" data-cat="${c}" ${ps.length ? "" : "disabled"}><div class="tape"></div><div class="p">${cover ? `<img src="/products/${esc(cover.id)}.jpg?v=${IV}" alt="">` : `<div class="soon">${esc(t("soon"))}</div>`}</div><b>${esc(t(c))}</b><i>${esc(info)}</i></button>`;
     }).join("") + `</div>`;
     for (const b of list.querySelectorAll(".tile:not([disabled])")) b.onclick = () => { location.hash = "/" + b.dataset.cat; };
