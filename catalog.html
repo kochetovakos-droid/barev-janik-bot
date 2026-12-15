@@ -2,6 +2,17 @@
 <html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>BAREV, JANIK · Catalogue</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BAREV, JANIK">
+<meta property="og:title" content="BAREV, JANIK · Catalogue">
+<meta property="og:description" content="T-shirts, postcards and more, made in Yerevan.">
+<meta property="og:image" content="https://barev-janik.up.railway.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="T-shirts, postcards and more, made in Yerevan.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@500;800&display=swap">
 <style>
 @font-face{font-family:"Futura PT";src:url(/fonts/Heavy.otf);font-weight:800;font-display:swap}
 @font-face{font-family:"Futura PT";src:url(/fonts/Medium.otf);font-weight:500;font-display:swap}
@@ -15,38 +26,38 @@ button,input,textarea{font:inherit;color:inherit}
 #snow{position:fixed;inset:0;pointer-events:none;z-index:0}
 .wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 16px 40px}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.back{font:800 17px "Futura PT",system-ui;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.back{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;color:var(--ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
 .langs{display:flex;gap:6px}
-.langs button{border:1.5px solid var(--ink);background:none;border-radius:20px;padding:5px 11px;font:500 14px "Futura PT",system-ui;cursor:pointer}
+.langs button{border:1.5px solid var(--ink);background:none;border-radius:20px;padding:5px 11px;font:500 14px "Futura PT","Noto Sans Armenian",system-ui;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
-h1{font:800 34px/1.05 "Futura PT",system-ui;margin:22px 0 4px;text-align:left}
-.lead{margin:0 0 16px;font:500 17px/1.3 "Futura PT",system-ui;text-align:left}
+h1{font:800 34px/1.05 "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 4px;text-align:left}
+.lead{margin:0 0 16px;font:500 17px/1.3 "Futura PT","Noto Sans Armenian",system-ui;text-align:left}
 .cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:16px}
 .tile{position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:24px 11px 12px;box-shadow:5px 6px 0 var(--ink)}
 .tile .p{background:#fff;padding:8px;box-shadow:3px 4px 0 var(--ink)}
 .tile img,.tile .soon{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
-.soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT",system-ui}
-.tile b{display:block;font:800 17px "Futura PT",system-ui;margin-top:8px}
-.tile i{font:500 13px "Futura PT",system-ui;font-style:normal;opacity:.8}
+.soon{display:flex!important;align-items:center;justify-content:center;background:#E8E3D6;color:var(--ink);font:800 15px "Futura PT","Noto Sans Armenian",system-ui}
+.tile b{display:block;font:800 17px "Futura PT","Noto Sans Armenian",system-ui;margin-top:8px}
+.tile i{font:500 13px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;opacity:.8}
 .tile[disabled]{cursor:default}
 @media(max-width:520px){.cats>.tile:last-child:nth-child(odd){grid-column:1/-1;display:flex;gap:12px;align-items:center}.cats>.tile:last-child:nth-child(odd) .p{flex:0 0 38%}}
 .tape{position:absolute;left:50%;top:12px;width:60px;height:17px;margin-left:-30px;background:var(--acc);z-index:2}
 .sec{display:flex;align-items:baseline;gap:10px;margin:22px 0 2px;text-align:left}
-.sec b{font:800 26px "Futura PT",system-ui}.sec span{font:500 15px "Futura PT",system-ui;opacity:.75}
+.sec b{font:800 26px "Futura PT","Noto Sans Armenian",system-ui}.sec span{font:500 15px "Futura PT","Noto Sans Armenian",system-ui;opacity:.75}
 .row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 16px 14px 2px;margin-right:-16px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .row::-webkit-scrollbar{display:none}
 .mini{flex:0 0 min(46vw,220px);scroll-snap-align:start;position:relative;border:0;text-align:left;cursor:pointer;background:var(--nz),var(--bg);border-radius:16px;padding:22px 9px 10px;box-shadow:4px 5px 0 var(--ink)}
 .mini .p{background:#fff;padding:7px 7px 9px;box-shadow:3px 4px 0 var(--ink)}
 .mini img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;background:#2d4a36}
-.mini b{display:block;font:800 14px "Futura PT",system-ui;margin-top:6px}
-.mini em{font:800 17px "Futura PT",system-ui;font-style:normal}
+.mini b{display:block;font:800 14px "Futura PT","Noto Sans Armenian",system-ui;margin-top:6px}
+.mini em{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal}
 .mini .tape{width:48px;margin-left:-24px;top:9px;height:14px}
-.empty{font:500 17px "Futura PT",system-ui;padding:20px 0}
+.empty{font:500 17px "Futura PT","Noto Sans Armenian",system-ui;padding:20px 0}
 .sheet{position:fixed;inset:0;background:var(--nz),#F7F3EA;display:flex;justify-content:center;z-index:9}
 .sheet[hidden]{display:none}
 .box{width:100%;max-width:480px;height:100%;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));text-align:left}
 .bar{display:flex;justify-content:space-between;align-items:center;flex:0 0 auto;min-height:40px}
-.bar .back2{font:800 17px "Futura PT",system-ui;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
+.bar .back2{font:800 17px "Futura PT","Noto Sans Armenian",system-ui;background:none;border:0;padding:0;cursor:pointer;color:var(--ink)}
 .close{border:0;background:none;font:800 30px/1 system-ui;cursor:pointer;padding:2px 6px;color:var(--ink)}
 .step{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
 .step[hidden]{display:none}
@@ -54,42 +65,46 @@ h1{font:800 34px/1.05 "Futura PT",system-ui;margin:22px 0 4px;text-align:left}
 .big .tape{width:84px;margin-left:-42px;top:16px;height:20px}
 .ph{flex:1 1 auto;min-height:0;display:flex;justify-content:center}
 .ph{align-items:center}
-.ph .p{background:#fff;padding:9px;box-shadow:4px 5px 0 var(--ink)}
+.ph .p{position:relative;background:#fff;padding:9px;box-shadow:4px 5px 0 var(--ink)}
+.pdots{position:absolute;left:20px;bottom:20px;display:flex;gap:7px}
+.pdots[hidden]{display:none}
+.pdots i{width:11px;height:11px;border-radius:50%;background:#fff;border:1.5px solid var(--ink)}
+.pdots i.on{background:var(--ink)}
 .ph img{display:block;width:auto;aspect-ratio:2/3;object-fit:cover}
 .info{flex:0 0 auto;padding-top:14px}
-.info h3{margin:0;font:800 18px/1.2 "Futura PT",system-ui}
-.desc{font:500 13px/1.35 "Futura PT",system-ui;opacity:.85;margin-top:4px}
+.info h3{margin:0;font:800 18px/1.2 "Futura PT","Noto Sans Armenian",system-ui}
+.desc{font:500 13px/1.35 "Futura PT","Noto Sans Armenian",system-ui;opacity:.85;margin-top:4px}
 .dots{display:flex;gap:10px;margin-top:12px}
 .dots button{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--ink);cursor:pointer;padding:0}
 .dots button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
 .buy{display:flex;justify-content:space-between;align-items:center;margin-top:14px;gap:10px}
-.price{font:800 26px "Futura PT",system-ui;white-space:nowrap}
-.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
+.price{font:800 26px "Futura PT","Noto Sans Armenian",system-ui;white-space:nowrap}
+.btn{border:0;background:var(--nz),var(--acc);color:var(--ink);font:800 17px "Futura PT","Noto Sans Armenian",system-ui;padding:12px 22px;border-radius:12px;box-shadow:3px 4px 0 var(--ink);cursor:pointer}
 .btn:active{transform:translate(3px,4px);box-shadow:none}
 .mini2{display:flex;gap:14px;align-items:center;background:var(--nz),var(--bg);color:var(--on);border-radius:18px;padding:12px;box-shadow:4px 5px 0 var(--ink);margin-top:4px}
 .mini2 .p{background:#fff;padding:5px;box-shadow:3px 4px 0 var(--ink);flex:0 0 auto}
 .mini2 img{display:block;width:72px;aspect-ratio:2/3;object-fit:cover}
-.mini2 b{display:block;font:800 16px/1.2 "Futura PT",system-ui}
-.mini2 span{display:block;font:500 13px/1.3 "Futura PT",system-ui;opacity:.85;margin-top:3px}
-.mini2 em{display:block;font:800 20px "Futura PT",system-ui;font-style:normal;margin-top:6px}
-.pick{font:800 22px "Futura PT",system-ui;margin:22px 0 10px}
+.mini2 b{display:block;font:800 16px/1.2 "Futura PT","Noto Sans Armenian",system-ui}
+.mini2 span{display:block;font:500 13px/1.3 "Futura PT","Noto Sans Armenian",system-ui;opacity:.85;margin-top:3px}
+.mini2 em{display:block;font:800 20px "Futura PT","Noto Sans Armenian",system-ui;font-style:normal;margin-top:6px}
+.pick{font:800 22px "Futura PT","Noto Sans Armenian",system-ui;margin:22px 0 10px}
 .sizes{display:flex;gap:6px}
-.sizes button{flex:1;min-width:0;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:10px 0;font:800 15px "Futura PT",system-ui;cursor:pointer}
+.sizes button{flex:1;min-width:0;border:1.5px solid var(--ink);background:#fff;border-radius:10px;padding:10px 0;font:800 15px "Futura PT","Noto Sans Armenian",system-ui;cursor:pointer}
 .sizes button[aria-pressed=true]{background:var(--ink);color:#F7F3EA}
 .sizes.warn button{border-color:#E5484D;box-shadow:0 0 0 2px #E5484D}
-label.f{display:block;font:500 14px "Futura PT",system-ui;margin:16px 0 5px}
+label.f{display:block;font:500 14px "Futura PT","Noto Sans Armenian",system-ui;margin:16px 0 5px}
 input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;background:#fff;font-size:17px}
 .send{width:100%;margin-top:20px}
-.msg{font:500 15px "Futura PT",system-ui;margin-top:10px;min-height:1em}
-.credit{margin-top:36px;font:500 11px/1 "Futura PT",system-ui;letter-spacing:.04em;opacity:.5;text-align:left}
-.done{font:800 22px/1.25 "Futura PT",system-ui;padding:30px 2px 8px}
+.msg{font:500 15px "Futura PT","Noto Sans Armenian",system-ui;margin-top:10px;min-height:1em}
+.credit{margin-top:36px;font:500 11px/1 "Futura PT","Noto Sans Armenian",system-ui;letter-spacing:.04em;opacity:.5;text-align:left}
+.done{font:800 22px/1.25 "Futura PT","Noto Sans Armenian",system-ui;padding:30px 2px 8px}
 </style></head>
 <body class="t-blue">
 <canvas id="snow"></canvas>
 <div class="wrap">
   <div class="top">
     <button class="back" id="back"></button>
-    <div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="hy">ՀՅ</button></div>
+    <div class="langs"><button data-lang="ru">RU</button><button data-lang="en">EN</button><button data-lang="hy">ՀԱՅ</button></div>
   </div>
   <h1 id="title"></h1>
   <p class="lead" id="lead"></p>
@@ -102,7 +117,7 @@ input{width:100%;border:1.5px solid var(--ink);border-radius:12px;padding:12px;b
     <div class="bar"><button type="button" class="back2" id="back2" hidden></button><span></span><button type="button" class="close" aria-label="Close">×</button></div>
     <div class="step" id="step1">
       <div class="big"><div class="tape"></div>
-        <div class="ph"><div class="p"><img id="pimg" alt=""></div></div>
+        <div class="ph"><div class="p"><img id="pimg" alt=""><div class="pdots" id="pdots"><i class="on"></i><i></i></div></div></div>
         <div class="info"><h3 id="ps"></h3><div class="desc" id="pc"></div>
           <div class="dots" id="dots"></div>
           <div class="buy"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
@@ -169,7 +184,7 @@ document.body.className = ["t-blue","t-lilac","t-green"].includes(q) ? q : ["t-b
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const price = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ֏";
 
-let items = [], current = null, size = "";
+let items = [], current = null, size = "", side = 0;
 function norm(p) {
   const s = {bright:"poster", knit:"sweater"}[p.series] || p.series || "";
   const cat = p.cat || (s || p.color ? "tshirt" : "");
@@ -217,16 +232,19 @@ function desc(p) { return [p.series ? t(p.series) : "", p.color ? t(p.color) : "
 const step1 = document.getElementById("step1"), step2 = document.getElementById("step2"), back2 = document.getElementById("back2");
 function fillItem() {
   const p = current;
-  document.getElementById("pimg").src = `/products/${p.id}.jpg`;
+  const two = (p.photos || 1) > 1; if (!two) side = 0;
+  document.getElementById("pimg").src = `/products/${p.id}${side ? "_2" : ""}.jpg`;
+  const pd = document.getElementById("pdots"); pd.hidden = !two;
+  pd.children[0].className = side ? "" : "on"; pd.children[1].className = side ? "on" : "";
   document.getElementById("ps").textContent = title(p);
-  const base = T.chips[IDX[lang]], chips = (p.cat === "tshirt" ? base : [base[2], base[3]]).concat(p.note ? [p.note] : []);
+  const base = T.chips[IDX[lang]], chips = (p.cat === "tshirt" ? base : p.cat === "postcard" ? ["A6", base[2]] : [base[2], base[3]]).concat(p.note ? [p.note] : []);
   document.getElementById("pc").textContent = [desc(p)].concat(chips).filter(Boolean).join(" · ");
   document.getElementById("pp").textContent = price(p.price);
   const sibs = items.filter(x => x.cat === p.cat && x.series === p.series && x.color);
   const dots = document.getElementById("dots");
   dots.hidden = sibs.length < 2;
   dots.innerHTML = sibs.map(x => `<button type="button" data-id="${esc(x.id)}" aria-label="${esc(t(x.color))}" aria-pressed="${x.id === p.id}" style="background:${HEX[x.color] || "#ccc"}"></button>`).join("");
-  for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); size = ""; fillItem(); };
+  for (const b of dots.querySelectorAll("button")) b.onclick = () => { current = items.find(x => x.id === b.dataset.id); size = ""; side = 0; fillItem(); };
   document.getElementById("pimg2").src = `/products/${p.id}.jpg`;
   document.getElementById("ps2").textContent = title(p);
   document.getElementById("pcol2").textContent = desc(p);
@@ -252,9 +270,14 @@ function showStep(n) {
 }
 function openItem(id) {
   current = items.find(p => p.id === id); if (!current) return;
-  size = ""; fillItem(); sheet.hidden = false; showStep(1);
+  size = ""; side = 0; fillItem(); sheet.hidden = false; showStep(1);
 }
 document.getElementById("toForm").onclick = () => showStep(2);
+const flip = () => { if ((current.photos || 1) > 1) { side = 1 - side; fillItem(); } };
+const pimgEl = document.getElementById("pimg"); let tx = null;
+pimgEl.onclick = flip;
+pimgEl.addEventListener("touchstart", e => { tx = e.touches[0].clientX; }, {passive: true});
+pimgEl.addEventListener("touchend", e => { if (tx !== null && Math.abs(e.changedTouches[0].clientX - tx) > 40) flip(); tx = null; });
 back2.onclick = () => showStep(1);
 sheet.querySelector(".close").onclick = () => { sheet.hidden = true; };
 form.onsubmit = async e => {
