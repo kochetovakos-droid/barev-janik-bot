@@ -146,7 +146,14 @@ input{color:var(--ink)}
 .done{font:800 22px/1.25 "Futura PT","Noto Sans Armenian",system-ui;padding:30px 2px 8px}
 .btn{position:relative;isolation:isolate;background:transparent!important;box-shadow:none!important;color:var(--ink)!important}
 .btn::before{content:"";position:absolute;inset:0;border-radius:16px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA;box-shadow:5px 6px 0 #0A1A55}
-.btn.chk::before{background:repeating-conic-gradient(#3B5BD6 0 25%,#E9EEF9 0 50%) 0 0/9px 9px}
+.btn::before{background:var(--nz),#D9F813}
+.btn.pink::before{background:var(--nz),#F4729E}
+.btn.chk::before{background:repeating-conic-gradient(#1433A2 0 25%,#F7F3EA 0 50%) 0 0/16px 16px}
+.btn.chk{color:#1433A2!important}
+.sec:nth-of-type(3n+1)::before{background:var(--nz),#D9F813}
+.sec:nth-of-type(3n+2)::before{background:var(--nz),#F4729E}
+.sec:nth-of-type(3n)::before{background:repeating-conic-gradient(#1433A2 0 25%,#F7F3EA 0 50%) 0 0/14px 14px}
+.sec:nth-of-type(3n)::after{content:"";position:absolute;inset:5px;border-radius:11px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA}
 .btn.chk::after{content:"";position:absolute;inset:6px;border-radius:12px;z-index:-1;filter:url(#rough);background:var(--nz),#F7F3EA}
 .buy2{display:flex;flex-direction:column;gap:14px;margin-top:14px}
 .buy2[hidden]{display:none}
@@ -197,7 +204,7 @@ input{color:var(--ink)}
           <div class="dots" id="dots"></div>
           <div class="buy" id="buy1"><span class="price" id="pp"></span><button class="btn" id="toForm" data-t="order"></button></div>
           <div class="buy2" id="buy2" hidden>
-            <button type="button" class="btn" id="forMe"><b><span data-t="forMe"></span><span id="pp1"></span></b></button>
+            <button type="button" class="btn pink" id="forMe"><b><span data-t="forMe"></span><span id="pp1"></span></b></button>
             <button type="button" class="btn chk" id="asGift"><b><span data-t="asGift"></span><span>3 000 ֏</span></b><small data-t="giftSub"></small></button>
           </div>
         </div>
